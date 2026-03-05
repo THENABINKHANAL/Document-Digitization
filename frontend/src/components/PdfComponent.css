@@ -1,0 +1,88 @@
+.pdfComp .react-transform-component {
+    height: fit-content !important;
+  }
+
+.overlayItem{
+    position: absolute;
+    transition: opacity 0.3s, box-shadow 0.3s;
+    opacity: 0.4;
+}
+
+
+.overlayItem.textOverlay, .overlayItem.titleOverlay, .overlayItem.figureOverlay, .overlayItem.tableOverlay {
+    background: rgba(51,51,51,0.2);
+}
+/*
+.overlayItem.textOverlay {
+    background: var(--data-title-overlay-color);
+}
+
+.overlayItem.textOverlay::after{
+    content: 'text';
+    display: block;
+    color: black;
+}
+
+.overlayItem.titleOverlay {
+    background: var(--data-text-overlay-color);
+}
+.overlayItem.titleOverlay::after{
+    content: 'title';
+    display: block;
+    color: white;
+}
+
+.overlayItem.figureOverlay {
+    background: var(--data-figure-overlay-color);
+}
+
+.overlayItem.figureOverlay::after{
+    content: 'figure';
+    display: block;
+    color: white;
+}
+
+.overlayItem.tableOverlay {
+    background: var(--data-table-overlay-color);
+}
+
+.overlayItem.tableOverlay::after{
+    content: 'table';
+    display: block;
+    color: white;
+}
+*/
+
+.overlayItem:hover {
+    box-shadow: inset 0 0 0 1px black;
+    opacity: 0.09;
+}
+
+
+.overlayItem:active,
+.overlayItem:focus {
+    box-shadow: inset 0 0 0 1px black;
+    opacity: 0.15;
+}
+
+/* Keep overlay opacity active on hover, active, or focus */
+.overlayItem.tableOverlay:hover,
+.overlayItem.tableOverlay:active,
+.overlayItem.tableOverlay:focus {
+    box-shadow: inset 0 0 0 1px black;
+    opacity: 0.12;
+}
+
+.overlayItem.isActive {
+    box-shadow: inset 0 0 0 1px black;
+    opacity: 0.15;
+}
+
+/* Keep overlay opacity active on hover, active, or focus */
+.overlayItem.isActive.tableOverlay,
+.overlayItem.isActive.tableOverlay,
+.overlayItem.isActive.tableOverlay {
+    box-shadow: inset 0 0 0 1px black;
+    opacity: 0.12;
+}
+

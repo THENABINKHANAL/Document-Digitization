@@ -1,0 +1,32 @@
+
+
+.sidebar{
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  
+  .sidebar.active{
+    pointer-events: all;
+  }
+  
+  .mainContent{
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .header{
+  
+  }
+  
+  .mainInner{
+    flex-grow: 1;
+    position: relative;
+  }
+  
+  

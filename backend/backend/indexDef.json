@@ -1,0 +1,15 @@
+{
+  "database": "digital_forestry_document_digitizer",
+  "collection": "section_embedding",
+  "name": "sectionEmbeddingsVectorIndex",
+  "mappings": {
+    "dynamic": false,
+    "fields": {
+      "embedding": {
+        "type": "knnVector",
+        "dimensions": 1536,
+        "similarity": "cosine"
+      }
+    }
+  }
+}

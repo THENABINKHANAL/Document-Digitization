@@ -1,0 +1,22 @@
+/* Common resizer styling */
+.Resizer {
+    background: #000;
+    opacity: 0;
+    z-index: 1;
+    box-sizing: border-box;
+    background-clip: padding-box;
+  }
+  
+  .Resizer:hover {
+    opacity: 0.5;
+  }
+  
+  /* Vertical resizer styles */
+  .Resizer.vertical {
+    width: 10px;         /* Width of the vertical divider */
+    margin: 0 -5px;      /* Centers the divider between the panels */
+    cursor: col-resize;  /* Cursor indicates horizontal resizing */
+    flex-shrink: 0;
+  }
+  
+  

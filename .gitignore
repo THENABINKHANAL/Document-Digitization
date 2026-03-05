@@ -1,0 +1,102 @@
+
+mongodb/
+backend/db_backups
+
+############################################
+# Root / OS / Editor
+############################################
+.DS_Store
+.DS_Store?
+Thumbs.db
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+############################################
+# Python / Django (backend)
+############################################
+# Byte-compiled / cache
+**/__pycache__/
+**/*.py[cod]
+**/*.pyd
+**/*.so
+**/*.egg-info/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.coverage
+**/htmlcov/
+**/.tox/
+**/.nox/
+**/coverage.xml
+
+# Virtualenvs
+.venv/
+venv/
+env/
+backend/.venv/
+backend/venv/
+backend/env/
+backend/backend/dataset_llm_train/
+backend/backend/dataset_success_changed/
+backend/backend/build/
+backend/media/
+backend/poppler-23.11.0/
+backend/publaynet_models/
+backend/opencv/
+backend/opencv/
+*.sqlite3
+backend/detectron2/
+# Django runtime artifacts
+backend/staticfiles/
+backend/media/
+backend/*.log
+backend/logs/
+backend/local_settings.py
+backend/**/local_settings.py
+backend/backend/train_openai.py
+
+# Django / Python secrets & env
+backend/.env
+backend/.env.*
+backend/**/.env
+backend/**/.env.*
+
+# SQLite (if used)
+backend/db.sqlite3
+backend/**/db.sqlite3
+
+# Celery beat schedule
+backend/celerybeat-schedule
+backend/**/celerybeat-schedule
+
+############################################
+# Node / React (frontend)
+############################################
+frontend/node_modules/
+frontend/.pnpm-store/
+frontend/.yarn/
+frontend/.pnp.*
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/pnpm-debug.log*
+
+# Vite build outputs
+frontend/dist/
+frontend/.vite/
+
+# Frontend env files (keep .env.example tracked)
+frontend/.env
+frontend/.env.*
+frontend/**/.env
+frontend/**/.env.*
+
+############################################
+# General build artifacts
+############################################
+*.log
+*.tmp
+*.temp

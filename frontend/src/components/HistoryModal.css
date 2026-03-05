@@ -1,0 +1,5 @@
+.historyContent table th,
+.historyContent table td {
+  border: 1px solid #000;       /* cell borders */
+  padding: 4px;                 /* space inside cells */
+}
