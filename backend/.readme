@@ -1,5 +1,87 @@
-Install poppler and add it to path
-https://github.com/oschwartz10612/poppler-windows/releases
+# Django Server Setup
 
-INstall detectron2
-https://dev.to/reckon762/how-to-install-detectron2-on-windows-3hil
+Follow these steps to create the conda environment, update the MongoDB connection in `settings.py`, and run the Django server.
+
+## Create Conda Environment
+
+Create the environment from the provided `environment.yml` file:
+
+```bash
+conda env create -f environment.yml
+```
+
+## Activate Environment
+
+After the environment is created, activate it using the environment name listed in `environment.yml`:
+
+```bash
+conda activate <environment_name>
+```
+
+If you created the environment inside the current project folder using `-p`, activate it with:
+
+```bash
+conda activate ./<environment_folder>
+```
+
+## Update MongoDB Connection in `settings.py`
+
+Open the Django `settings.py` file and find the database section:
+
+```python
+# Database
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+
+from mongoengine import connect
+connect('digital_forestry_document_digitizer', host='mongodb://localhost:59674/?directConnection=true')
+```
+
+The Django SQLite configuration can remain unchanged unless you specifically want to use a different Django database.
+
+To update the MongoDB connection, change the MongoDB host URL in this line:
+
+```python
+connect('digital_forestry_document_digitizer', host='mongodb://localhost:59674/?directConnection=true')
+```
+
+For example, if MongoDB is running on a different host or port, update it like this:
+
+```python
+connect('digital_forestry_document_digitizer', host='mongodb://<host>:<port>/?directConnection=true')
+```
+
+Example for local MongoDB running on port `27017`:
+
+```python
+connect('digital_forestry_document_digitizer', host='mongodb://localhost:27017/?directConnection=true')
+```
+
+Make sure MongoDB is running before starting the Django server.
+
+## Run Database Migrations
+
+Run Django migrations for the SQLite database:
+
+```bash
+python manage.py migrate
+```
+
+## Run the Django Server
+
+Start the Django development server:
+
+```bash
+python manage.py runserver
+```
+
+The server will usually run at:
+
+```text
+http://127.0.0.1:8000/
+```

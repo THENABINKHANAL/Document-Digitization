@@ -1,0 +1,25 @@
+# React Project Setup
+
+Follow these steps to install dependencies, run the development server, and build the project for production.
+
+## Install Dependencies
+
+```bash
+npm install
+```
+
+## Start Development Server
+
+```bash
+npm run dev
+```
+
+This will start the local development server. After running the command, open the local URL shown in the terminal.
+
+## Build for Production
+
+```bash
+npm run build
+```
+
+This will create an optimized production build of the project.
