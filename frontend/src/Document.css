@@ -12,12 +12,13 @@
     pointer-events: all;
   }
   
-  .mainContent{
+.mainContent{
     width: 100vw;
     height: 100vh;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    min-height: 0;
   }
   
   .header{
@@ -27,6 +28,8 @@
   .mainInner{
     flex-grow: 1;
     position: relative;
+    min-height: 0;
+    display: flex;
   }
   
   

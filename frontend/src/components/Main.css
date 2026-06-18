@@ -1,4 +1,28 @@
 /* Common resizer styling */
+.mainSplitPaneHost {
+    flex: 1;
+    min-height: 0;
+}
+
+.mainSplitPane {
+    height: 100%;
+    min-height: 0;
+}
+
+.mainSplitPane > * {
+    min-height: 0;
+}
+
+.mainSplitPane .Pane {
+    min-height: 0;
+    display: flex;
+}
+
+.mainSplitPane .Pane > * {
+    flex: 1;
+    min-height: 0;
+}
+
 .Resizer {
     background: #000;
     opacity: 0;

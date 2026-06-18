@@ -7,7 +7,7 @@ import { useSectionUpdate } from '../hooks/useSection';
 import { useStore } from '../context/StoreContext';
 import { EyeOutlined, EyeInvisibleOutlined, HistoryOutlined } from '@ant-design/icons';
 import { Tooltip } from 'antd';
-import { diffWords } from 'diff';            // ← import once, up-front
+import { diffWords } from 'diff';
 import HistoryModal from './HistoryModal';
 import { SectionHistory, submitReview, fetchReviewIssues } from '../api/sections';
 
@@ -27,6 +27,7 @@ interface HTMLDataViewerElemProps {
     type: string;
     data: string;
     section_data_id?: string;
+    sectionDataId?: string;
     // add other properties as needed
   };
   isActive: boolean;
@@ -53,7 +54,7 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
   feedbackVisibleState: feedbackVisibleStateProp,
 }) => {
   const { state } = useStore();
-  const { previousSaves } = state;
+  const { previousSaves, headerTitle } = state;
 
   const { handleUpdate } = useSectionUpdate();
   const [saveState, setSaveState] = useState<SaveState>({ loading: false, dropdownVisible: false });
@@ -64,10 +65,8 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
   const [showDiff, setShowDiff] = useState<boolean>(false);
   const [historyVisible, setHistoryVisible] = useState(false);
   const [visualizationVisible, setVisualizationVisible] = useState(false);
-  const [visLoadData, setVisLoadData] = useState({})
+  const [visLoadData, setVisLoadData] = useState({});
 
-
-  // New: bind TextArea to this state
   const [instructions, setInstructions] = useState<string>('');
 
   const [feedbackVisibleState, setFeedbackVisibleState] = useState<string>(feedbackVisibleStateProp ?? '');
@@ -77,7 +76,9 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
   const [feedbackText, setFeedbackText] = useState<string>('');
   const [feedbackIssueOptions, setFeedbackIssueOptions] = useState<string[]>([]);
   const [feedbackIssueOptionsLoading, setFeedbackIssueOptionsLoading] = useState<boolean>(false);
-  const [submittedReviewCounts, setSubmittedReviewCounts] = useState<Array<{ updateType: number; totalReviews: number; isMultiSectionChange: number }>>([]);
+  const [submittedReviewCounts, setSubmittedReviewCounts] = useState<
+    Array<{ updateType: number; totalReviews: number; isMultiSectionChange: number }>
+  >([]);
   const OTHER_ISSUE_VALUE = '__other__';
 
   useEffect(() => {
@@ -86,10 +87,7 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
     }
   }, [feedbackVisibleStateProp]);
 
-  // Reset instructions when htmlData or resetCounter changes
   useEffect(() => {
-    // if you want to initialize from some field, adjust accordingly.
-    // Here we reset to empty string whenever resetCounter changes:
     setInstructions('');
   }, [htmlData.id, resetCounter]);
 
@@ -129,110 +127,125 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
     setSaveState({ loading: true, dropdownVisible: true });
   };
 
-
   const evaluateDiff = (prvContent: any, newContent: any) => {
     const d = diffWords(prvContent, newContent);
     const highlighted = d.map(part => {
-      if (part.added)   return `<span class="diff-added">${part.value}</span>`;
+      if (part.added) return `<span class="diff-added">${part.value}</span>`;
       if (part.removed) return `<span class="diff-removed">${part.value}</span>`;
       return part.value;
     }).join('');
     return highlighted;
-  }
+  };
 
   useEffect(() => {
     if (editableRef.current) {
-      if((previousSaves as any)[htmlData.id]!==undefined){
-        setShowDiff(true)
-        editableRef.current.updateContent(evaluateDiff((previousSaves as any)[htmlData.id], htmlData.data))
+      if ((previousSaves as any)[htmlData.id] !== undefined) {
+        setShowDiff(true);
+        editableRef.current.updateContent(
+          evaluateDiff((previousSaves as any)[htmlData.id], htmlData.data)
+        );
         setTimeout(() => {
-          setShowDiff(false)
+          setShowDiff(false);
           editableRef.current?.updateContent(htmlData.data);
         }, 2000);
-      }
-      else{
+      } else {
         editableRef.current.updateContent(htmlData.data);
       }
     }
   }, [htmlData.data]);
 
   const toggleDiff = () => {
-    if(!showDiff){
-      editableRef.current?.updateContent(evaluateDiff((previousSaves as any)[htmlData.id], htmlData.data))
-    }
-    else{
+    if (!showDiff) {
+      editableRef.current?.updateContent(
+        evaluateDiff((previousSaves as any)[htmlData.id], htmlData.data)
+      );
+    } else {
       editableRef.current?.updateContent(htmlData.data);
     }
-    setShowDiff(!showDiff)
+    setShowDiff(!showDiff);
   };
+
   const onEditLocal = () => {
     setEdited(true);
-    // If you need to notify parent about edits to the editable div, call parent onEdit here or elsewhere
   };
 
   const openHistory = () => {
     setHistoryVisible(true);
-  }
+  };
 
   const closeHistory = () => {
     setHistoryVisible(false);
-  }
-  
-  
+  };
+
   const openVisualization = () => {
     setVisualizationVisible(true);
-  }
+  };
 
   const closeVisualization = () => {
     setVisualizationVisible(false);
-  }
+  };
+
   const onCancelLocal = () => {
     editableRef.current?.updateContent(htmlData.data);
     setEdited(false);
-    setInstructions(''); // also clear instructions if desired
+    setInstructions('');
   };
 
-  const handleSaveOptionSelect = async (option: string, updateUsingHistory: boolean = false) => {
+  const handleSaveOptionSelect = async (
+    option: string,
+    updateUsingHistory: boolean = false,
+    skipFeedback: boolean = true
+  ) => {
     setSaveState({ loading: true, dropdownVisible: false });
     const content = editableRef.current?.getContent() ?? '';
-    (previousSaves as any)[htmlData.id] = content
-    // include `instructions` as needed in your payload or handle separately
-    await handleUpdate({
-      data_type: viewedDataType,
-      content,
-      section_data_instruction: instructions,
-      updateType: option,
-    }, htmlData.id, updateUsingHistory);
+    (previousSaves as any)[htmlData.id] = content;
+
+    await handleUpdate(
+      {
+        data_type: viewedDataType,
+        content,
+        section_data_instruction: instructions,
+        updateType: option,
+      },
+      htmlData.id,
+      updateUsingHistory
+    );
+
     setSaveState({ loading: false, dropdownVisible: false });
     setEdited(false);
-    setInstructions(''); // clear after save if desired
-    // optionally force reload this component if needed
-    setFeedbackVisibleState('input');
+    setInstructions('');
+
+    //if (
+    //  !skipFeedback &&
+    //  !updateUsingHistory &&
+    //  !headerTitle.startsWith("User Study ")
+    //) {
+    //  setFeedbackVisibleState('input');
+    //}
 
     //if(option==="type"||option==="document"){
     //  debugger
     //  window.dispatchEvent(new Event('reloadDocument'));
-//
     //}
   };
 
-  const generateVis = async (aboveText: string, tableHtml: string, belowText: string) =>{
+  const generateVis = async (aboveText: string, tableHtml: string, belowText: string) => {
     setVisLoadData({
       aboveText, tableHtml, belowText
-    })
-    openVisualization()
-  }
+    });
+    openVisualization();
+  };
 
-   const handleUseHistory = (item: SectionHistory) => {
-     editableRef.current?.updateContent(item.section_data.content);
-     setEdited(true);
-     setHistoryVisible(false);
-     setInstructions('');
-     handleSaveOptionSelect("section", true);
-   };
+  const handleUseHistory = (item: SectionHistory) => {
+    editableRef.current?.updateContent(item.section_data.content);
+    setEdited(true);
+    setHistoryVisible(false);
+    setInstructions('');
+    handleSaveOptionSelect("section", true, true);
+  };
 
   const getSaveOptionsMenu = () => (
-    <Menu onClick={({ key }) => handleSaveOptionSelect(key)}>
+    <Menu onClick={({ key }) => handleSaveOptionSelect(key as string)}>
       <Menu.Item key="section">Apply just for this section</Menu.Item>
       <Menu.Item key="type">Apply for all {htmlData.type} type within this document</Menu.Item>
       <Menu.Item key="document">Apply for all sections within this document</Menu.Item>
@@ -243,8 +256,8 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
     if (feedbackVisibleState === 'submitting' || feedbackVisibleState === 'previewing') {
       return;
     }
+
     const sectionDataId = htmlData.sectionDataId;
-    debugger
     const finalIssue = feedbackErrorType === OTHER_ISSUE_VALUE
       ? feedbackCustomIssue.trim()
       : feedbackErrorType.trim();
@@ -280,7 +293,6 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
     } catch {
       setFeedbackVisibleState('input');
       message.error('Failed to submit feedback');
-    } finally {
     }
   };
 
@@ -391,227 +403,249 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
           }, 0);
         }
       }}
-      style={{ paddingTop: (isFocused?'45px':'') }}
+      style={{ paddingTop: (isFocused ? '45px' : '') }}
       onFocus={() => { setIsFocused(true); }}
       onBlur={() => setIsFocused(false)}
     >
-      <div className={`htmlSectionButtons ${(isFocused||saveState.loading || feedbackVisibleState !== '') ? 'isActive' : ''}`}>
-        {feedbackVisibleState === '' && <div style={{ display: 'flex', width: '100%' }}>
-        {((previousSaves as any)[htmlData.id]!==undefined && !saveState.loading) && (<Tooltip title={showDiff ? 'Hide diff' : 'Show diff'}>
-          <Button
-            color="magenta"
-            size="small"
-            variant="filled"
-            style={{ margin: '0 6px' }}
-            icon={showDiff 
-              ? <EyeInvisibleOutlined />   // diffs are visible → show “eye closed” to hide
-              : <EyeOutlined />            // diffs are hidden  → show “eye open” to reveal
-            }
-            onClick={e => {
-              e.stopPropagation();
-              toggleDiff();
-            }}
-          />
-        </Tooltip>
-        )}
-        <Tooltip title={'Show history'}>
-          <Button
-            color="blue"
-            size="small"
-            variant="filled"
-            style={{ margin: '0 6px' }}
-            icon={<HistoryOutlined />}
-            onClick={() => {
-              openHistory();
-            }}
-          />
-        </Tooltip>
-        <div style={{ flex: '1' }}>
-          <TextArea
-            rows={4}
-            placeholder="Enter any instructions here for better results..."
-            autoSize={{ minRows: 2, maxRows: 6 }}
-            allowClear
-            value={instructions}
-            disabled={saveState.loading} 
-            onChange={(e) => {
-              setInstructions(e.target.value);
-            }}
-            onFocus={() => {
-              // mark as editing when user focuses the TextArea
-              setEdited(true);
-            }}
-          />
-        </div>
-        {edited && (<Button
-          color="danger"
-          size="small"
-          style={{ marginRight: '6px', marginLeft: '6px' }}
-          variant="filled"
-          disabled={saveState.loading} 
-          icon={<CloseOutlined />}
-          onClick={(e) => {
-            e.stopPropagation();
-            onCancelLocal();
-          }}
-        />)}
-        <Dropdown
-          overlay={getSaveOptionsMenu()}
-          trigger={['click']}
-          visible={saveState.dropdownVisible}
-          onVisibleChange={(visible) => {
-            if (!visible) {
-              setSaveState({ loading: false, dropdownVisible: false });
-            }
-          }}
-        >
-          {(edited||instructions.length!=0) && (<Button
-            color="cyan"
-            size="small"
-            variant="filled"
-            className='saveBtn'
-            disabled={saveState.loading} 
-            icon={
-              saveState.loading ? (
-                <LoadingOutlined style={{ fontSize: 16 }} spin />
-              ) : (
-                <CheckOutlined />
-              )
-            }
-            onClick={(e) => {
-              e.stopPropagation();
-              handleSave();
-            }}
-          />)}
+      <div className={`htmlSectionButtons ${(isFocused || saveState.loading || feedbackVisibleState !== '') ? 'isActive' : ''}`}>
+        {feedbackVisibleState === '' && (
+          <div style={{ display: 'flex', width: '100%' }}>
+            {((previousSaves as any)[htmlData.id] !== undefined && !saveState.loading) && (
+              <Tooltip title={showDiff ? 'Hide diff' : 'Show diff'}>
+                <Button
+                  color="magenta"
+                  size="small"
+                  variant="filled"
+                  style={{ margin: '0 6px' }}
+                  icon={
+                    showDiff
+                      ? <EyeInvisibleOutlined />
+                      : <EyeOutlined />
+                  }
+                  onClick={e => {
+                    e.stopPropagation();
+                    toggleDiff();
+                  }}
+                />
+              </Tooltip>
+            )}
 
-        </Dropdown>
-        </div>}
-        {feedbackVisibleState !== '' && <div style={{ display: 'flex', width: '100%', background: '#fff', padding: 12, borderRadius: 8, boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
-          <div style={{ flex: '1' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-              <h3 style={{ margin: 0 }}>Feedback</h3>
+            <Tooltip title={'Show history'}>
               <Button
-                type="text"
+                color="blue"
                 size="small"
+                variant="filled"
+                style={{ margin: '0 6px' }}
+                icon={<HistoryOutlined />}
+                onClick={() => {
+                  openHistory();
+                }}
+              />
+            </Tooltip>
+
+            <div style={{ flex: '1' }}>
+              <TextArea
+                rows={4}
+                placeholder="Enter any instructions here for better results..."
+                autoSize={{ minRows: 2, maxRows: 6 }}
+                allowClear
+                value={instructions}
+                disabled={saveState.loading}
+                onChange={(e) => {
+                  setInstructions(e.target.value);
+                }}
+                onFocus={() => {
+                  setEdited(true);
+                }}
+              />
+            </div>
+
+            {edited && (
+              <Button
+                color="danger"
+                size="small"
+                style={{ marginRight: '6px', marginLeft: '6px' }}
+                variant="filled"
+                disabled={saveState.loading}
                 icon={<CloseOutlined />}
                 onClick={(e) => {
                   e.stopPropagation();
-                  closeFeedbackPanel();
+                  onCancelLocal();
                 }}
               />
-            </div>
-            {feedbackVisibleState === 'previewing' ? (
-              renderFeedbackSummary()
-            ) : (
-              <>
-            <div style={{ marginBottom: '10px', display: 'flex', flexDirection: 'row' }}>
-              <label htmlFor="errorType">Issue Type:</label>
-              <Select
-                id="errorType"
-                style={{ width: '100%', marginTop: 4 }}
-                value={feedbackErrorType || undefined}
-                placeholder="Select issue type"
-                allowClear
-                disabled={feedbackIssueOptionsLoading || feedbackVisibleState === 'submitting' || feedbackVisibleState === 'previewing'}
-                loading={feedbackIssueOptionsLoading}
-                onChange={(value) => {
-                  const nextValue = value ?? '';
-                  setFeedbackErrorType(nextValue);
-                  if (nextValue !== OTHER_ISSUE_VALUE) {
-                    setFeedbackCustomIssue('');
+            )}
+
+            <Dropdown
+              overlay={getSaveOptionsMenu()}
+              trigger={['click']}
+              visible={saveState.dropdownVisible}
+              onVisibleChange={(visible) => {
+                if (!visible) {
+                  setSaveState({ loading: false, dropdownVisible: false });
+                }
+              }}
+            >
+              {(edited || instructions.length !== 0) && (
+                <Button
+                  color="cyan"
+                  size="small"
+                  variant="filled"
+                  className='saveBtn'
+                  disabled={saveState.loading}
+                  icon={
+                    saveState.loading ? (
+                      <LoadingOutlined style={{ fontSize: 16 }} spin />
+                    ) : (
+                      <CheckOutlined />
+                    )
                   }
-                }}
-                options={renderedIssueOptions.map((issue) => ({
-                  label: issue,
-                  value: issue === 'Other' ? OTHER_ISSUE_VALUE : issue,
-                }))}
-              />
-            </div>
-            {feedbackErrorType === OTHER_ISSUE_VALUE && (
-              <div style={{ marginBottom: '10px', display: 'flex', flexDirection: 'row' }}>
-                <label htmlFor="customIssue">Custom Issue:</label>
-                <Input
-                  id="customIssue"
-                  value={feedbackCustomIssue}
-                  disabled={feedbackVisibleState === 'submitting' || feedbackVisibleState === 'previewing'}
-                  style={{ marginTop: 4 }}
-                  onChange={(e) => setFeedbackCustomIssue(e.target.value)}
-                  placeholder="Type the issue"
+                  onClick={(e) => {
+                    e.stopPropagation();
+
+                    if (e.shiftKey) {
+                      handleSaveOptionSelect('section', false, true);
+                      return;
+                    }
+
+                    handleSave();
+                  }}
+                />
+              )}
+            </Dropdown>
+          </div>
+        )}
+
+        {feedbackVisibleState !== '' && (
+          <div style={{ display: 'flex', width: '100%', background: '#fff', padding: 12, borderRadius: 8, boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
+            <div style={{ flex: '1' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                <h3 style={{ margin: 0 }}>Feedback</h3>
+                <Button
+                  type="text"
+                  size="small"
+                  icon={<CloseOutlined />}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    closeFeedbackPanel();
+                  }}
                 />
               </div>
-            )}
-            <div style={{ marginBottom: '10px', display: 'flex', flexDirection: 'row' }}>
-              <label htmlFor="score">Score (1(Completely did not work) - 5(Worked completely)):</label>
-              <Select
-                id="score"
-                value={feedbackScore ?? undefined}
-                disabled={feedbackVisibleState === 'submitting' || feedbackVisibleState === 'previewing'}
-                style={{ width: '100%', marginTop: 4 }}
-                placeholder="Choose a score"
-                allowClear
-                onChange={(value) => setFeedbackScore(typeof value === 'number' ? value : null)}
-                options={[
-                  { value: 1, label: '1 - Completely did not work' },
-                  { value: 2, label: '2' },
-                  { value: 3, label: '3' },
-                  { value: 4, label: '4' },
-                  { value: 5, label: '5 - Worked completely' },
-                ]}
-              />
-            </div>
-            <div style={{ marginBottom: '10px', display: 'flex', flexDirection: 'row' }}>
-              <label htmlFor="reviewText">Review Text (optional):</label>
-              <TextArea
-                id="reviewText"
-                rows={2}
-                value={feedbackText}
-                disabled={feedbackVisibleState === 'submitting' || feedbackVisibleState === 'previewing'}
-                style={{ marginTop: 4 }}
-                placeholder="Add any extra details (optional)"
-                onChange={(e) => setFeedbackText(e.target.value)}
-              />
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Button
-              className='submitFeedbackBtn'
-                color="success"
-                size="small"
-                variant="filled"
-                loading={feedbackVisibleState === 'submitting'}
-                disabled={feedbackVisibleState === 'submitting'}
-                icon={feedbackVisibleState === 'previewing' ? <CheckOutlined /> : undefined}
-                onClick={() => {
-                  submitFeedback();
-                }}
-              >
-                {feedbackVisibleState === 'submitting'
-                  ? 'Submitting...'
-                  : feedbackVisibleState === 'previewing'
-                    ? 'Submitted'
-                    : 'Submit Feedback'}
-              </Button>
-              {feedbackVisibleState === 'submitting' && (
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: '#666' }}>
-                  <Spin size="small" />
-                  Processing feedback...
-                </span>
+
+              {feedbackVisibleState === 'previewing' ? (
+                renderFeedbackSummary()
+              ) : (
+                <>
+                  <div style={{ marginBottom: '10px', display: 'flex', flexDirection: 'row' }}>
+                    <label htmlFor="errorType">Issue Type:</label>
+                    <Select
+                      id="errorType"
+                      style={{ width: '100%', marginTop: 4 }}
+                      value={feedbackErrorType || undefined}
+                      placeholder="Select issue type"
+                      allowClear
+                      disabled={feedbackIssueOptionsLoading || feedbackVisibleState === 'submitting' || feedbackVisibleState === 'previewing'}
+                      loading={feedbackIssueOptionsLoading}
+                      onChange={(value) => {
+                        const nextValue = value ?? '';
+                        setFeedbackErrorType(nextValue);
+                        if (nextValue !== OTHER_ISSUE_VALUE) {
+                          setFeedbackCustomIssue('');
+                        }
+                      }}
+                      options={renderedIssueOptions.map((issue) => ({
+                        label: issue,
+                        value: issue === 'Other' ? OTHER_ISSUE_VALUE : issue,
+                      }))}
+                    />
+                  </div>
+
+                  {feedbackErrorType === OTHER_ISSUE_VALUE && (
+                    <div style={{ marginBottom: '10px', display: 'flex', flexDirection: 'row' }}>
+                      <label htmlFor="customIssue">Custom Issue:</label>
+                      <Input
+                        id="customIssue"
+                        value={feedbackCustomIssue}
+                        disabled={feedbackVisibleState === 'submitting' || feedbackVisibleState === 'previewing'}
+                        style={{ marginTop: 4 }}
+                        onChange={(e) => setFeedbackCustomIssue(e.target.value)}
+                        placeholder="Type the issue"
+                      />
+                    </div>
+                  )}
+
+                  <div style={{ marginBottom: '10px', display: 'flex', flexDirection: 'row' }}>
+                    <label htmlFor="score">Score (1(Completely did not work) - 5(Worked completely)):</label>
+                    <Select
+                      id="score"
+                      value={feedbackScore ?? undefined}
+                      disabled={feedbackVisibleState === 'submitting' || feedbackVisibleState === 'previewing'}
+                      style={{ width: '100%', marginTop: 4 }}
+                      placeholder="Choose a score"
+                      allowClear
+                      onChange={(value) => setFeedbackScore(typeof value === 'number' ? value : null)}
+                      options={[
+                        { value: 1, label: '1 - Completely did not work' },
+                        { value: 2, label: '2' },
+                        { value: 3, label: '3' },
+                        { value: 4, label: '4' },
+                        { value: 5, label: '5 - Worked completely' },
+                      ]}
+                    />
+                  </div>
+
+                  <div style={{ marginBottom: '10px', display: 'flex', flexDirection: 'row' }}>
+                    <label htmlFor="reviewText">Review Text (optional):</label>
+                    <TextArea
+                      id="reviewText"
+                      rows={2}
+                      value={feedbackText}
+                      disabled={feedbackVisibleState === 'submitting' || feedbackVisibleState === 'previewing'}
+                      style={{ marginTop: 4 }}
+                      placeholder="Add any extra details (optional)"
+                      onChange={(e) => setFeedbackText(e.target.value)}
+                    />
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <Button
+                      className='submitFeedbackBtn'
+                      color="success"
+                      size="small"
+                      variant="filled"
+                      loading={feedbackVisibleState === 'submitting'}
+                      disabled={feedbackVisibleState === 'submitting'}
+                      icon={feedbackVisibleState === 'previewing' ? <CheckOutlined /> : undefined}
+                      onClick={() => {
+                        submitFeedback();
+                      }}
+                    >
+                      {feedbackVisibleState === 'submitting'
+                        ? 'Submitting...'
+                        : feedbackVisibleState === 'previewing'
+                          ? 'Submitted'
+                          : 'Submit Feedback'}
+                    </Button>
+
+                    {feedbackVisibleState === 'submitting' && (
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: '#666' }}>
+                        <Spin size="small" />
+                        Processing feedback...
+                      </span>
+                    )}
+                  </div>
+                </>
               )}
             </div>
-              </>
-            )}
           </div>
-
-        </div>
-        }
+        )}
       </div>
 
       <HistoryModal
         visible={historyVisible}
         onClose={closeHistory}
-        onUse={handleUseHistory} 
+        onUse={handleUseHistory}
         sectionID={htmlData.id}
       />
-
 
       <VisualizationModal
         visible={visualizationVisible}
@@ -626,9 +660,10 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
           alt="Section"
         />
       )}
+
       <EditableDiv
         ref={editableRef}
-        className={`editDiv ${(isFocused||feedbackVisibleState!=='') ? 'isActive' : ''}`}
+        className={`editDiv ${(isFocused || feedbackVisibleState !== '') ? 'isActive' : ''}`}
         key={`${htmlData.id}-${resetCounter}`}
         initialContent={htmlData.data}
         onEdit={onEditLocal}

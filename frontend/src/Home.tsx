@@ -1,6 +1,6 @@
 // src/components/Home.tsx
 import React, { useRef, useState, useEffect } from 'react';
-import { Table, Button, Space, Alert, Tooltip, Select } from 'antd';
+import { Table, Button, Space, Alert, Tooltip, Select, message } from 'antd';
 import {
   LoadingOutlined,
   CheckCircleOutlined,
@@ -10,16 +10,16 @@ import {
 import { useStore } from './context/StoreContext';
 import { useDocuments } from './hooks/useDocuments';
 import { useDocument } from './hooks/useDocument';
-import RAGComponent from './components/RAGComponent';    // ← import your RAG component
+import RAGComponent from './components/RAGComponent';
 
 const { Option } = Select;
 
 const fileStatusMapping: { [key: number]: string } = {
-  0: "Uploading",
-  1: "Extracting",
-  2: "Processing",
-  3: "Processed",
-  4: "Failed",
+  0: 'Uploading',
+  1: 'Extracting',
+  2: 'Processing',
+  3: 'Processed',
+  4: 'Failed',
 };
 
 const formatFileSize = (sizeInKB: number): string => {
@@ -36,7 +36,9 @@ const Home: React.FC = () => {
   const { state, dispatch } = useStore();
   const { loading, error, handleUpload: uploadDocument, loadDocuments } = useDocuments();
   const { deleteDocument } = useDocument();
+
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const folderInputRef = useRef<HTMLInputElement>(null);
 
   const [mode, setMode] = useState<'Files' | 'RAG'>('Files');
   const [deletingIds, setDeletingIds] = useState<string[]>([]);
@@ -46,33 +48,59 @@ const Home: React.FC = () => {
     fileInputRef.current?.click();
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const handleFolderUploadClick = () => {
+    folderInputRef.current?.click();
+  };
 
-    if (file.type !== 'application/pdf') {
-      alert('Please select a PDF file.');
+  const addFilesToTableAndUpload = async (files: File[]) => {
+    if (!files.length) return;
+
+    const pdfFiles = files.filter((file) => file.type === 'application/pdf');
+
+    if (!pdfFiles.length) {
+      message.warning('No PDF files found.');
       return;
     }
 
-    const newDocument = {
-      id: Date.now().toString(), // temp ID string
-      filename: file.name,
+    if (pdfFiles.length !== files.length) {
+      message.info(`Uploading ${pdfFiles.length} PDF file(s). Non-PDF files were skipped.`);
+    }
+
+    const newDocuments = pdfFiles.map((file, index) => ({
+      id: `${Date.now()}-${index}-${file.name}`, // temp ID
+      filename: file.webkitRelativePath || file.name, // preserve folder path when uploaded from folder
       size_in_kb: Math.round(file.size / 1024),
       date_uploaded: new Date().toISOString(),
       file_status: 0,
-    };
+    }));
 
     dispatch({
       type: 'SET_DOCUMENTS',
-      payload: [...(state.documents ?? []), newDocument]
+      payload: [...(state.documents ?? []), ...newDocuments],
     });
-    uploadDocument(file);
+
+    // Upload all PDFs; use Promise.allSettled so one failure doesn't stop the rest
+    await Promise.allSettled(
+      pdfFiles.map((file) => Promise.resolve(uploadDocument(file)))
+    );
+
+    // Refresh from backend so temp rows get replaced by real server records
+    loadDocuments(false);
+  };
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    await addFilesToTableAndUpload(files);
+    e.target.value = '';
+  };
+
+  const handleFolderChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    await addFilesToTableAndUpload(files);
     e.target.value = '';
   };
 
   const handleDelete = (id: string) => {
-    // mark that confirm is about to show
     isConfirmingRef.current = true;
     const confirmed = window.confirm(
       'Are you sure you want to delete this document? This cannot be undone.'
@@ -82,22 +110,21 @@ const Home: React.FC = () => {
     if (!confirmed) {
       return;
     }
-    // mark as deleting
-    setDeletingIds(prev => [...prev, id]);
+
+    setDeletingIds((prev) => [...prev, id]);
+
     deleteDocument(id, () => {
-      // on success remove from store
       dispatch({
         type: 'SET_DOCUMENTS',
         payload: state.documents
           ? state.documents.filter((doc: any) => doc.id !== id)
-          : [],           // <-- guaranteed array
+          : [],
       });
-      // clear from deletingIds
-      setDeletingIds(prev => prev.filter(x => x !== id));
+
+      setDeletingIds((prev) => prev.filter((x) => x !== id));
     });
   };
 
-  // Periodic silent reload every 1 minute, skipping if confirming or deletion in progress
   useEffect(() => {
     const intervalId = setInterval(() => {
       if (isConfirmingRef.current || deletingIds.length > 0) {
@@ -121,6 +148,7 @@ const Home: React.FC = () => {
           typeof record.file_status === 'number'
             ? fileStatusMapping[record.file_status]
             : record.file_status;
+
         if (statusText === 'Processed') {
           return <a href={`/document/${record.id}`}>{text}</a>;
         }
@@ -146,6 +174,7 @@ const Home: React.FC = () => {
       render: (status: number) => {
         const statusText =
           typeof status === 'number' ? fileStatusMapping[status] : status;
+
         let icon = null;
         if (status <= 2) {
           icon = <LoadingOutlined style={{ marginRight: 8 }} />;
@@ -154,7 +183,13 @@ const Home: React.FC = () => {
         } else if (status === 4) {
           icon = <CloseCircleOutlined style={{ marginRight: 8 }} />;
         }
-        return <span>{icon}{statusText}</span>;
+
+        return (
+          <span>
+            {icon}
+            {statusText}
+          </span>
+        );
       },
     },
     {
@@ -182,10 +217,21 @@ const Home: React.FC = () => {
             <Option value="Files">Files</Option>
             <Option value="RAG">RAG</Option>
           </Select>
-          {mode === 'Files' && (<Button type="primary" onClick={handleUploadClick}>
-            Upload
-          </Button>)}
+
+          <h3 style={{marginBottom: '0px'}}></h3>
+
+          {mode === 'Files' && (
+            <Space>
+              <Button type="primary" onClick={handleUploadClick}>
+                Upload PDFs
+              </Button>
+              <Button onClick={handleFolderUploadClick}>
+                Upload Folder
+              </Button>
+            </Space>
+          )}
         </Space>
+
         {error && (
           <Alert
             message="Error"
@@ -195,13 +241,27 @@ const Home: React.FC = () => {
             style={{ marginBottom: '1rem' }}
           />
         )}
+
+        {/* Multi-PDF picker */}
         <input
           type="file"
           accept="application/pdf"
+          multiple
           style={{ display: 'none' }}
           ref={fileInputRef}
           onChange={handleFileChange}
         />
+
+        {/* Folder picker (recursive in supported browsers like Chrome/Edge) */}
+        <input
+          type="file"
+          multiple
+          style={{ display: 'none' }}
+          ref={folderInputRef}
+          onChange={handleFolderChange}
+          {...({ webkitdirectory: '', directory: '' } as any)}
+        />
+
         {mode === 'RAG' ? (
           <RAGComponent />
         ) : (
@@ -209,7 +269,7 @@ const Home: React.FC = () => {
             dataSource={state.documents || []}
             columns={columns}
             rowKey="id"
-            locale={{ emptyText: "No files available" }}
+            locale={{ emptyText: 'No files available' }}
             loading={loading}
             onRow={(record) => ({
               style: deletingIds.includes((record as any).id) ? { opacity: 0.8 } : {},

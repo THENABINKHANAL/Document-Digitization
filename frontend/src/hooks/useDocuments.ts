@@ -15,7 +15,16 @@ export const useDocuments = (autoLoad = true) => {
     setError(null);
     try {
       const data = await fetchDocuments();
-      dispatch({ type: "SET_DOCUMENTS", payload: data }); 
+      const sortedData = [...data].sort((a, b) => {
+      const aIsUserStudy = a.filename?.startsWith("User Study Test Case ");
+      const bIsUserStudy = b.filename?.startsWith("User Study Test Case ");
+
+      if (aIsUserStudy && !bIsUserStudy) return 1;
+      if (!aIsUserStudy && bIsUserStudy) return -1;
+      return 0; // keep current order for all other cases
+    });
+
+      dispatch({ type: "SET_DOCUMENTS", payload: sortedData }); 
     } catch (err: any) {
       setError(err.message);
     } finally {

@@ -5,14 +5,18 @@ import { SplitPane } from "@rexxars/react-split-pane";
 import "./Main.css";
 import PdfComponent from './PdfComponent';
 
-interface MainProps {
-}
-
-const Main: React.FC<MainProps> = () => {
+const Main: React.FC = () => {
 
   return (
-    <div style={MainStyle}>
-      <SplitPane split="vertical" defaultSize="50%" {...({ children: null } as any)}>
+    <div style={MainStyle} className="mainSplitPaneHost">
+      <SplitPane
+        split="vertical"
+        defaultSize="50%"
+        className="mainSplitPane"
+        paneStyle={{ minHeight: 0, display: 'flex' }}
+        pane1Style={{ minHeight: 0, display: 'flex' }}
+        pane2Style={{ minHeight: 0, display: 'flex' }}
+      >
         <PdfComponent></PdfComponent>
             <DataViewer></DataViewer>
       </SplitPane>
@@ -25,6 +29,8 @@ const Main: React.FC<MainProps> = () => {
 const MainStyle: React.CSSProperties = {
     display: 'flex',
     flexDirection: 'column',
-    height: '100%'
+    height: '100%',
+    minHeight: 0,
+    flex: 1
 };
 export default Main;

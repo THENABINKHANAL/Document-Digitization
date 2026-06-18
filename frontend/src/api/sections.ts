@@ -13,7 +13,6 @@ export interface SectionDataType {
   section_data_id?: string;
 }
 
-
 export interface SectionUploadData {
   sectionID: string;
   data_type: string;
@@ -69,12 +68,12 @@ export const updateSection = async (
   }
 
   const dto = await response.json();
-  return {
-    ...dto,
-    date_modified: dto.date_modified
-      ? new Date(dto.date_modified).toISOString()
+  return dto.map(item => ({
+    ...item,
+    date_modified: item.date_modified
+      ? new Date(item.date_modified).toISOString()
       : new Date().toISOString(),
-  };
+  }));
 };
 
 export const submitReview = async (
