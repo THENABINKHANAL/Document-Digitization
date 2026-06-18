@@ -1,6 +1,8 @@
 import os
 import math
 import datetime
+import tempfile
+import shutil
 from django.conf import settings
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -12,17 +14,53 @@ import math
 from pdf2image import convert_from_path
 from PIL import Image as PilImage
 from django.conf import settings
-from .models import DocumentModel, ImageModel, Section, SectionData
+from .models import DocumentModel, ImageModel, Section, SectionData, SectionEmbedding
 import threading
 from .images_views import process_images
 
 
-def process_pdf(file_path, document_id, dpi=300):
+def process_pdf(file_path, document_id=None, dpi=300, processing_context=None):
+    processing_context = processing_context or {}
     poppler_path = os.path.join(settings.BASE_DIR, 'poppler-23.11.0', 'Library', 'bin')
     pages = convert_from_path(file_path, dpi=dpi, poppler_path=poppler_path)
     if not pages:
         print("No pages found in the PDF!")
         return
+
+    export_html_path = processing_context.get("export_html_path")
+    if export_html_path:
+        created_temp_root = False
+        temp_root = processing_context.get("temp_root")
+        if not temp_root:
+            temp_root = tempfile.mkdtemp(prefix="pdf_export_", dir=settings.MEDIA_ROOT)
+            processing_context["temp_root"] = temp_root
+            created_temp_root = True
+
+        images_output_folder = processing_context.get("images_output_folder")
+        if not images_output_folder:
+            images_output_folder = os.path.join(temp_root, "images")
+            os.makedirs(images_output_folder, exist_ok=True)
+            processing_context["images_output_folder"] = images_output_folder
+
+        try:
+            image_records = []
+            for i, page in enumerate(pages):
+                width, height = page.size
+                new_image_path = os.path.join(images_output_folder, f"page_{i:04d}.png")
+                page.save(new_image_path, "PNG")
+                image_records.append({
+                    "page_number": i + 1,
+                    "image_number": i,
+                    "width": width,
+                    "height": height,
+                    "image_path": new_image_path,
+                })
+
+            processing_context["image_records"] = image_records
+            return process_images(document_id=None, processing_context=processing_context)
+        finally:
+            if created_temp_root:
+                shutil.rmtree(temp_root, ignore_errors=True)
 
     images_output_folder = os.path.join(settings.MEDIA_ROOT, 'images')
     os.makedirs(images_output_folder, exist_ok=True)
@@ -52,7 +90,7 @@ def process_pdf(file_path, document_id, dpi=300):
     document.file_status = 2
     document.save()
 
-    process_images(document_id=document_id)
+    return process_images(document_id=document_id, processing_context=processing_context)
 
 
 
@@ -157,7 +195,13 @@ class DocumentDetaillView(APIView):
                 except Exception as e:
                     print(f"Error deleting image file {image_path}: {e}")
 
-        # 3. Delete document (DB). Cascade rules delete child docs.
+        # 3. Delete embeddings for all sections in this document.
+        image_ids = images.distinct("id")
+        section_ids = Section.objects(image__in=image_ids).distinct("id")
+        if section_ids:
+            SectionEmbedding.objects(section__in=section_ids).delete()
+
+        # 4. Delete document (DB). Cascade rules delete child docs.
         try:
             document.delete()
         except Exception as e:

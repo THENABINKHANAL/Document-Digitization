@@ -18,6 +18,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from .generate_embed import generate_and_store_section_embedding
 load_dotenv()
 client = OpenAI()
 
@@ -162,7 +163,7 @@ def generate_markdown(pil_image):
         ]
     
     response = client.chat.completions.create(
-        model="gpt-5-mini",
+        model="gpt-5.4-mini",
         messages=messages
     )
 
@@ -177,13 +178,13 @@ def generate_html(markdownText, pil_image=None):
             "content": [
                 {
                 "type": "text",
-                "text":  "Convert the provided markdown(md) format text to html. Suppose the html and body tags are already defined and donot generate them. Only convert the text to html. Donot output anything other than html. \n\nMarkdown text: "+markdownText
+                "text":  "Convert the provided markdown(md) format text to html. Suppose the html and body tags are already defined and donot generate them. Donot output anything other than html. \n\nMarkdown text: "+markdownText
                 },
             ],
             },
             ]
         response = client.chat.completions.create(
-                model="gpt-5-mini",
+                model="gpt-5.4-mini",
                 messages=messages
             )
     else:
@@ -195,7 +196,33 @@ def generate_html(markdownText, pil_image=None):
             "content": [
                 {
                 "type": "text",
-                "text":  "Output the text in the provided image in a html format. Do not output the head or html or body tags, output tags like p, table, etc directly. Just output the image converted to html. Make sure you extract all the image in the provided image. Donot output anything else. Donot output anything if there is no text in the image."
+                "text":  """You are an expert OCR and document-structure extraction system.
+
+Your task is to read the provided document image and transcribe its contents into clean, structured HTML.
+
+Requirements:
+
+Extract all visible textual/table content from the image as accurately as possible.
+Preserve the reading order.
+Preserve document structure when possible, including:
+headings
+paragraphs
+lists
+tables
+labels and values
+sections
+footnotes
+Output only valid HTML.
+Preserve line breaks only when they are structurally meaningful. Do not insert unnecessary <br> tags.
+Use semantic HTML whenever possible:
+
+<h1>–<h6> for headings <p> for paragraphs <ul> / <ol> / <li> for lists <table>, <tr>, <th>, <td> for tables <section> for major sections <div> for grouped layout blocks when needed <label> / <span> for form-like fields If the document contains tabular data, reconstruct it as an HTML table as faithfully as possible. Preserve important typographic meaning where clear: bold → <strong> italic → <em> superscript → <sup> subscript → <sub> Output format:
+Return a complete HTML fragment beginning directly with the first relevant element.
+Do not wrap the result in <html>, <head>, or <body> unless explicitly needed.
+Output only the extracted HTML.
+Donot output anything else. Donot output anything if there is no text in the image.
+Now extract the document image into HTML.
+"""
                 },
                 {
                 "type": "image_url",
@@ -207,7 +234,7 @@ def generate_html(markdownText, pil_image=None):
             },
             ]
         response = client.chat.completions.create(
-            model="gpt-5-mini",
+            model="gpt-5.4-mini",
             messages=messages
         )
     
@@ -224,7 +251,7 @@ def check_for_image(pil_image):
         "content": [
             {
             "type": "text",
-            "text":  "Does this image contains a map or a figure in it or just text. If it contains only text, it can be any type of text, handwritten/printed or any other text, output 'text' otherwise output 'figure'. Donot output anything other than 'text' or 'figure'"
+            "text":  "Does this image contains a map or a figure in it or just text.? If it contains only text, it can be any type of text, handwritten/printed or any other text, output 'text' otherwise output 'figure'. Donot output anything other than 'text' or 'figure'"
             },
             {
             "type": "image_url",
@@ -236,7 +263,7 @@ def check_for_image(pil_image):
         },
         ]
     response = client.chat.completions.create(
-            model="gpt-5-nano",
+            model="gpt-5.4-nano",
             messages=messages
         )
 
@@ -262,7 +289,7 @@ def check_dense_document(pil_image, dense_section_type):
         },
         ]
     response = client.chat.completions.create(
-            model="gpt-5-mini",
+            model="gpt-5.4-mini",
             messages=messages
         )
 
@@ -281,7 +308,7 @@ def dense_documnet_md_to_html(markdown):
         },
         ]
     response = client.chat.completions.create(
-            model="gpt-5-mini",
+            model="gpt-5.4-mini",
             messages=messages
         )
 
@@ -388,7 +415,7 @@ G 144  ┃  130
         ]
     
     response = client.chat.completions.create(
-        model="gpt-5-mini",
+        model="gpt-5.4-mini",
         messages=messages
     )
 
@@ -553,17 +580,72 @@ def process_dense_document(img_path, dense_section_type):
     
     
     
-def process_section_data(document_id):
-    images_qs = ImageModel.objects(document=document_id)
+def write_combined_html_output(section_results, output_html_path, document_title):
+    section_results = sorted(
+        section_results,
+        key=lambda item: (item["page_number"], item["section_number"])
+    )
 
-    # Collect all sections first so we can schedule them on the pool
-    sections_to_process = []
-    for img_obj in images_qs:
-        sections_to_process.extend(Section.objects(image=img_obj.id))
+    html_parts = [
+        "<!DOCTYPE html>",
+        "<html lang=\"en\">",
+        "<head>",
+        "  <meta charset=\"utf-8\" />",
+        f"  <title>{document_title}</title>",
+        "  <style>",
+        "    body { font-family: Arial, sans-serif; margin: 24px; }",
+        "    .page { margin-bottom: 48px; }",
+        "    .page-header { margin-bottom: 16px; color: #555; font-size: 14px; }",
+        "    td, th { border: 1px solid black; }",
+        "  </style>",
+        "</head>",
+        "<body>",
+    ]
+
+    current_page = None
+    for section in section_results:
+        if section["page_number"] != current_page:
+            if current_page is not None:
+                html_parts.append("</div>")
+            current_page = section["page_number"]
+            html_parts.append(f'<div class="page" data-page-number="{current_page}">')
+            html_parts.append(f'  <div class="page-header">Page {current_page}</div>')
+
+        html_parts.append(section["html"] or "")
+
+    if current_page is not None:
+        html_parts.append("</div>")
+
+    html_parts.extend(["</body>", "</html>"])
+
+    with open(output_html_path, "w", encoding="utf-8") as output_file:
+        output_file.write("\n".join(html_parts))
+
+
+def process_section_data(document_id=None, processing_context=None):
+    processing_context = processing_context or {}
+    export_html_path = processing_context.get("export_html_path")
+
+    if export_html_path:
+        sections_to_process = processing_context.get("sections_to_process", [])
+    else:
+        images_qs = ImageModel.objects(document=document_id)
+
+        # Collect all sections first so we can schedule them on the pool
+        sections_to_process = []
+        for img_obj in images_qs:
+            sections_to_process.extend(Section.objects(image=img_obj.id))
+
+    export_results = []
 
     def _process_one_section(section_obj):
         try:
-            section_image_path = os.path.join(settings.MEDIA_ROOT, 'sections', f"{section_obj.id}.png")
+            if export_html_path:
+                section_image_path = section_obj["section_path"]
+                section_type = section_obj["type"]
+            else:
+                section_image_path = os.path.join(settings.MEDIA_ROOT, 'sections', f"{section_obj.id}.png")
+                section_type = section_obj.type
 
             generated_markdown = generate_markdown(Image.open(section_image_path))
 
@@ -575,22 +657,38 @@ def process_section_data(document_id):
             if denseDataType != "":
                 generated_html, generated_markdown = process_dense_document(section_image_path, "SILVICAL MAP SHEET")
             else:
-                if section_obj.type == 3 or section_obj.type == 4:
+                if section_type == 3 or section_type == 4:
                     generated_html = generate_html(None, Image.open(section_image_path))
-                    if section_obj.type == 4 and "<table>" in generated_html:
-                        section_obj.type = 3
-                        section_obj.save()
-
-                    if section_obj.type == 4:
-                        if not check_for_image(Image.open(section_image_path)):
-                            section_obj.type = 0
+                    if section_type == 4 and "<table>" in generated_html:
+                        section_type = 3
+                        if not export_html_path:
+                            section_obj.type = 3
                             section_obj.save()
+
+                    if section_type == 4:
+                        if not check_for_image(Image.open(section_image_path)):
+                            section_type = 0
+                            if not export_html_path:
+                                section_obj.type = 0
+                                section_obj.save()
                 else:
                     generated_html = generate_html(None, Image.open(section_image_path))
                     if "<table>" in generated_html:
-                        section_obj.type = 3
-                        section_obj.save()
+                        section_type = 3
+                        if not export_html_path:
+                            section_obj.type = 3
+                            section_obj.save()
                         generated_html = generate_html(None, Image.open(section_image_path))
+
+            if export_html_path:
+                export_results.append({
+                    "page_number": section_obj["page_number"],
+                    "section_number": section_obj["section_number"],
+                    "type": section_type,
+                    "html": generated_html,
+                })
+                print(f"COLLECTING: Exporting HTML for page {section_obj['page_number']} section {section_obj['section_number']}")
+                return
 
             # Save markdown
             SectionData(
@@ -615,9 +713,14 @@ def process_section_data(document_id):
             ).save()
 
             print(f"STORING: Storing data for document: {document_id} section: {section_obj.id}")
+
+            generate_and_store_section_embedding(section_obj)
         except Exception as e:
             # Keep going even if one section fails
-            print(f"Error processing section {section_obj.id}: {e}")
+            if export_html_path:
+                print(f"Error processing export section {section_obj.get('section_path')}: {e}")
+            else:
+                print(f"Error processing section {section_obj.id}: {e}")
 
     # Process with up to 16 threads
     with ThreadPoolExecutor(max_workers=4) as executor:
@@ -628,6 +731,14 @@ def process_section_data(document_id):
                 f.result()
             except Exception:
                 pass
+
+    if export_html_path:
+        write_combined_html_output(
+            export_results,
+            export_html_path,
+            processing_context.get("document_title", "Processed PDF"),
+        )
+        return export_html_path
 
     # Update document status after all sections are processed
     try:
@@ -692,7 +803,7 @@ def generate_updated_section_data(data_type, base64_image, user_text, generaed_t
     
 
     response = client.chat.completions.create(
-        model="gpt-5-mini",
+        model="gpt-5.4-mini",
         messages=messages
     )
 
@@ -778,7 +889,7 @@ def generate_updated_section_data_two_step(data_type, img_1, init_text_1, user_t
     
 
     response = client.chat.completions.create(
-        model="gpt-5-mini",
+        model="gpt-5.4-mini",
         messages=messages
     )
 
@@ -807,58 +918,87 @@ def generate_updated_section_data_two_step(data_type, img_1, init_text_1, user_t
 
     return content
 
-
 class UpdateSectionDataView(APIView):
     """
     API endpoint that updates the data content of a section.
     """
+
     def post(self, request, *args, **kwargs):
-        # Retrieve the section id from query parameters
-        section_id = request.query_params.get('sectionID')
+        section_id = request.query_params.get("sectionID")
         updated_using_history = (
-            request.query_params
-                   .get('updateUsingHistory', 'false')
-                   .lower() == 'true'
+            request.query_params.get("updateUsingHistory", "false").lower() == "true"
         )
+
         if not section_id:
             return Response({"error": "Missing section id"}, status=status.HTTP_400_BAD_REQUEST)
 
-        # Retrieve JSON data from the request body
         data = request.data
-        data_type = data.get('data_type')
-        content = data.get('content')
-        section_data_instruction = data.get('section_data_instruction')
-        update_type = data.get('updateType')
-        data_type_num = 1 if data_type=="markdown" else (2 if data_type =="html" else "xml")
+        data_type = data.get("data_type")  # expected: "markdown" or "html"
+        content = data.get("content")
+        section_data_instruction = data.get("section_data_instruction") or ""
+        update_type = data.get("updateType")
 
-        section_object = Section.objects.get(id=section_id)
+        if data_type == "markdown":
+            data_type_num = 1
+        elif data_type == "html":
+            data_type_num = 2
+        else:
+            return Response(
+                {"error": f"Unsupported data_type: {data_type}"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
-        gen_section_data_object = SectionData.objects.filter(
-            section=section_object,
-            data_type=data_type_num,
-            is_generated=False
-        ).order_by('-date_modified').first()
+        if content is None:
+            return Response(
+                {"error": "Missing content"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
-        if(updated_using_history):
-            updated_using_history = SectionData(
+        try:
+            section_object = Section.objects.get(id=section_id)
+        except Section.DoesNotExist:
+            return Response(
+                {"error": "Section not found"},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        gen_section_data_object = (
+            SectionData.objects.filter(
+                section=section_object,
+                data_type=data_type_num,
+                is_generated=False,
+            )
+            .order_by("-date_modified")
+            .first()
+        )
+
+        if not gen_section_data_object:
+            return Response(
+                {"error": "No existing generated section data found for this section"},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        if updated_using_history:
+            updated_history_sd = SectionData(
                 section=section_object,
                 data_type=gen_section_data_object.data_type,
                 date_modified=datetime.datetime.utcnow(),
                 content=content,
                 is_generated=False,
-                section_data_instruction=""
+                section_data_instruction="",
             )
-            updated_using_history.save()
+            updated_history_sd.save()
 
-            section_data = {
-                "sectionID": section_id,
-                "section_data_id": str(updated_using_history.id),
-                "content": updated_using_history.content,
-                "data_type": updated_using_history.data_type,
-                "date_modified": updated_using_history.date_modified.isoformat(),
-            }
-            return Response(section_data, status=status.HTTP_200_OK)
+            response_data = [{
+                "sectionID": str(section_id),
+                "section_data_id": str(updated_history_sd.id),
+                "content": updated_history_sd.content,
+                "data_type": updated_history_sd.data_type,
+                "date_modified": updated_history_sd.date_modified.isoformat(),
+            }]
+            return Response(response_data, status=status.HTTP_200_OK)
 
+        # Save the user-edited version
         user_written_section_data_object = SectionData(
             section=section_object,
             data_type=gen_section_data_object.data_type,
@@ -867,177 +1007,184 @@ class UpdateSectionDataView(APIView):
             is_generated=True,
             section_data_instruction=section_data_instruction,
         )
-
         user_written_section_data_object.save()
 
+        # Generate corrected version for the directly edited section
         new_generated_section_data_object = SectionData(
             section=section_object,
             data_type=gen_section_data_object.data_type,
             date_modified=datetime.datetime.utcnow(),
-            content=generate_updated_section_data(data_type, get_base64_image_from_section(section_object), content, gen_section_data_object.content, section_data_instruction),
+            content=generate_updated_section_data(
+                data_type,
+                get_base64_image_from_section(section_object),
+                content,
+                gen_section_data_object.content,
+                section_data_instruction,
+            ),
             is_generated=False,
             section_data_instruction=section_data_instruction,
         )
         new_generated_section_data_object.save()
 
-        if update_type == "type":
+        response_section_data = []
+
+        def process_related_section(
+            sec,
+            sec_data_type_num,
+            img_1,
+            init_text_1,
+            user_text_1,
+            instruction,
+            result_1,
+            img_2,
+            init_text_2,
+            user_written_sd_obj,
+        ):
+            """
+            Worker function.
+            Returns a response dict instead of mutating shared state.
+            """
+            try:
+                updated_content = generate_updated_section_data_two_step(
+                    sec_data_type_num,
+                    img_1,
+                    init_text_1,
+                    user_text_1,
+                    instruction,
+                    result_1,
+                    img_2,
+                    init_text_2,
+                )
+
+                prev_sd = SectionData(
+                    section=sec,
+                    data_type=sec_data_type_num,
+                    date_modified=datetime.datetime.utcnow(),
+                    content=init_text_2,
+                    is_generated=True,
+                    section_data_instruction=instruction,
+                    is_inDirectUpdate=True,
+                    is_inDirectUpdate_SectionData=user_written_sd_obj,
+                )
+                prev_sd.save()
+
+                new_sd = SectionData(
+                    section=sec,
+                    data_type=sec_data_type_num,
+                    date_modified=datetime.datetime.utcnow(),
+                    content=updated_content,
+                    is_generated=False,
+                    section_data_instruction="",
+                )
+                new_sd.save()
+
+                return {
+                    "sectionID": str(sec.id),
+                    "section_data_id": str(new_sd.id),
+                    "content": new_sd.content,
+                    "data_type": new_sd.data_type,
+                    "date_modified": new_sd.date_modified.isoformat(),
+                }
+
+            except Exception as e:
+                logger.exception(f"Failed to update section {sec.id}: {e}")
+                return None
+
+        if update_type in {"type", "document"}:
             document = section_object.image.document
+            image_ids = ImageModel.objects(document=document).distinct("id")
 
-            image_ids = ImageModel.objects(document=document).distinct('id')
+            if update_type == "type":
+                sections = Section.objects(
+                    image__in=image_ids,
+                    id__ne=section_object.id,
+                    type=section_object.type,
+                )
+            else:
+                sections = Section.objects(
+                    image__in=image_ids,
+                    id__ne=section_object.id,
+                )
 
-            sections = Section.objects(image__in=image_ids,id__ne=section_object.id, type=section_object.type)
-
-            related_section_data = {
-                sec: SectionData.objects(
+            related_section_data = {}
+            for sec in sections:
+                prev_data = (
+                    SectionData.objects(
                         section=sec,
                         data_type=gen_section_data_object.data_type,
-                        is_generated=False
+                        is_generated=False,
                     )
-                    .order_by('-date_modified')
+                    .order_by("-date_modified")
                     .first()
-                for sec in sections
-            }
+                )
+                if prev_data:
+                    related_section_data[sec] = prev_data
+
+            img1 = get_base64_image_from_section(section_object)
+
             work_items = []
             for sec, prev_data in related_section_data.items():
-                if not prev_data:
-                    continue
-                img1 = get_base64_image_from_section(section_object)
                 img2 = get_base64_image_from_section(sec)
-                work_items.append((sec, data_type, img1, gen_section_data_object.content, content, section_data_instruction, new_generated_section_data_object.content, img2, prev_data.content, user_written_section_data_object))
-
-            # 2) Define a worker that does exactly what you had in the loop
-            def process_section(sec, data_type, img_1, init_text_1, user_text_1, instruction, result_1, img_2, init_text_2, user_written_section_data_object):
-                try:
-                    updated_content = generate_updated_section_data_two_step(
-                        data_type, img_1, init_text_1, user_text_1, instruction, result_1, img_2, init_text_2   # this section’s image
+                work_items.append(
+                    (
+                        sec,
+                        gen_section_data_object.data_type,  # always numeric
+                        img1,
+                        gen_section_data_object.content,
+                        content,
+                        section_data_instruction,
+                        new_generated_section_data_object.content,
+                        img2,
+                        prev_data.content,
+                        user_written_section_data_object,
                     )
+                )
 
-                    prev_sd = SectionData(
-                        section=sec,
-                        data_type=data_type,
-                        date_modified=datetime.datetime.utcnow(),
-                        content=init_text_2,
-                        is_generated=True,
-                        section_data_instruction=instruction,
-                        is_inDirectUpdate=True,
-                        is_inDirectUpdate_SectionData=user_written_section_data_object
-                    )
-                    prev_sd.save()
-
-                    new_sd = SectionData(
-                        section=sec,
-                        data_type=data_type,
-                        date_modified=datetime.datetime.utcnow(),
-                        content=updated_content,
-                        is_generated=False,
-                        section_data_instruction="",
-                    )
-
-                    new_sd.save()
-                except Exception as e:
-                    print("Exception ", e)
-                    logging.exception(f"Failed to update section {sec}")
-
-            # 3) Kick off up to 16 threads
             with ThreadPoolExecutor(max_workers=16) as executor:
                 futures = [
-                    executor.submit(process_section, sec, data_type, img_1, init_text_1, user_text_1, instruction, result_1, img_2, init_text_2, user_written_section_data_object)
-                    for sec, data_type, img_1, init_text_1, user_text_1, instruction, result_1, img_2, init_text_2, user_written_section_data_object in work_items
-                ]
-                # optional: wait for all to finish, log any exceptions
-                for future in as_completed(futures):
-                    # .result() will re-raise any exception caught in the thread
-                    try:
-                        future.result()
-                    except Exception as e:
-                        # already logged inside process_section, but you could handle more here
-                        pass
-
-
-            
-        elif update_type == "document":
-            # 1) same as above: find the parent document
-            document = section_object.image.document
-
-            image_ids = ImageModel.objects(document=document).distinct('id')
-
-
-            # 2) fetch *all* sections belonging to that document
-            sections = Section.objects(image__in=image_ids,id__ne=section_object.id)
-
-            related_section_data = {
-                sec: SectionData.objects(
-                        section=sec,
-                        data_type=gen_section_data_object.data_type,
-                        is_generated=False
+                    executor.submit(
+                        process_related_section,
+                        sec,
+                        sec_data_type_num,
+                        img_1,
+                        init_text_1,
+                        user_text_1,
+                        instruction,
+                        result_1,
+                        img_2,
+                        init_text_2,
+                        user_written_sd_obj,
                     )
-                    .order_by('-date_modified')
-                    .first()
-                for sec in sections
+                    for (
+                        sec,
+                        sec_data_type_num,
+                        img_1,
+                        init_text_1,
+                        user_text_1,
+                        instruction,
+                        result_1,
+                        img_2,
+                        init_text_2,
+                        user_written_sd_obj,
+                    ) in work_items
+                ]
+
+                for future in as_completed(futures):
+                    try:
+                        result = future.result()
+                        if result is not None:
+                            response_section_data.append(result)
+                    except Exception as e:
+                        logger.exception(f"Thread future failed: {e}")
+
+        response_section_data.append(
+            {
+                "sectionID": str(section_id),
+                "section_data_id": str(new_generated_section_data_object.id),
+                "content": new_generated_section_data_object.content,
+                "data_type": new_generated_section_data_object.data_type,
+                "date_modified": new_generated_section_data_object.date_modified.isoformat(),
             }
-            print(f"sections: {len(related_section_data)}, {related_section_data}")
+        )
 
-            work_items = []
-            for sec, section_data in related_section_data.items():
-                img1 = get_base64_image_from_section(section_object)
-                img2 = get_base64_image_from_section(sec)
-                work_items.append((sec, section_data.data_type, img1, gen_section_data_object.content, content, section_data_instruction, new_generated_section_data_object.content, img2, section_data.content, user_written_section_data_object))
-
-            # 2) Define a worker that does exactly what you had in the loop
-            def process_section(sec, data_type, img_1, init_text_1, user_text_1, instruction, result_1, img_2, init_text_2, user_written_section_data_object):
-                try:
-                    updated_content = generate_updated_section_data_two_step(
-                        data_type, img_1, init_text_1, user_text_1, instruction, result_1, img_2, init_text_2   # this section’s image
-                    )
-
-                    prev_sd = SectionData(
-                        section=sec,
-                        data_type=data_type,
-                        date_modified=datetime.datetime.utcnow(),
-                        content=init_text_2,
-                        is_generated=True,
-                        section_data_instruction=instruction,
-                        is_inDirectUpdate=True,
-                        is_inDirectUpdate_SectionData=user_written_section_data_object
-                    )
-                    prev_sd.save()
-
-                    new_sd = SectionData(
-                        section=sec,
-                        data_type=data_type,
-                        date_modified=datetime.datetime.utcnow(),
-                        content=updated_content,
-                        is_generated=False,
-                        section_data_instruction="",
-                    )
-
-                    new_sd.save()
-                except Exception as e:
-                    print("Exception ", e)
-                    logging.exception(f"Failed to update section {sec}")
-
-            # 3) Kick off up to 16 threads
-            with ThreadPoolExecutor(max_workers=16) as executor:
-                futures = [
-                    executor.submit(process_section, sec, data_type, img_1, init_text_1, user_text_1, instruction, result_1, img_2, init_text_2, user_written_section_data_object)
-                    for sec, data_type, img_1, init_text_1, user_text_1, instruction, result_1, img_2, init_text_2, user_written_section_data_object in work_items
-                ]
-                # optional: wait for all to finish, log any exceptions
-                for future in as_completed(futures):
-                    # .result() will re-raise any exception caught in the thread
-                    try:
-                        future.result()
-                    except Exception as e:
-                        # already logged inside process_section, but you could handle more here
-                        pass
-
-        
-        section_data = {
-            "sectionID": section_id,
-            "section_data_id": str(new_generated_section_data_object.id),
-            "content": new_generated_section_data_object.content,
-            "data_type": new_generated_section_data_object.data_type,
-            "date_modified": new_generated_section_data_object.date_modified.isoformat(),
-        }
-        
-        return Response(section_data, status=status.HTTP_200_OK)
+        return Response(response_section_data, status=status.HTTP_200_OK)

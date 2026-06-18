@@ -7,16 +7,53 @@ import os
 from dotenv import load_dotenv
 from mongoengine import connect
 
-# Adjust import path if needed; assumes models.py is in the same directory
-from models import (
-    DocumentModel,
-    ImageModel,
-    Section,
-    SectionData,
-    ContextMap,
-    SectionEmbedding,
-    generate_embeddings,
-)
+try:
+    from .models import (
+        DocumentModel,
+        ImageModel,
+        Section,
+        SectionData,
+        ContextMap,
+        SectionEmbedding,
+        generate_embeddings,
+    )
+except ImportError:
+    from models import (
+        DocumentModel,
+        ImageModel,
+        Section,
+        SectionData,
+        ContextMap,
+        SectionEmbedding,
+        generate_embeddings,
+    )
+
+def ensure_embedding_indexes():
+    """Ensure indexes exist for all models used by embedding generation."""
+    for model_cls in [
+        DocumentModel,
+        ImageModel,
+        Section,
+        SectionData,
+        ContextMap,
+        SectionEmbedding,
+    ]:
+        model_cls.ensure_indexes()
+
+
+def generate_and_store_section_embedding(section, delete_previous=False):
+    """
+    Generate and store embeddings for a single Section document.
+
+    This is intended to be imported and reused by other modules that already
+    have a Section instance and a MongoDB connection.
+    """
+    if not isinstance(section, Section):
+        raise TypeError("section must be a Section instance")
+
+    ensure_embedding_indexes()
+    return generate_embeddings(section, delete_previous=delete_previous)
+
 
 def main():
     load_dotenv()
@@ -31,6 +68,7 @@ def main():
 
     # Ensure all indexes are created
     print("Ensuring indexes for all models...")
+    ensure_embedding_indexes()
     for model_cls in [
         DocumentModel,
         ImageModel,
@@ -39,7 +77,6 @@ def main():
         ContextMap,
         SectionEmbedding,
     ]:
-        model_cls.ensure_indexes()
         print(f"  - Indexes ensured for {model_cls.__name__}")
 
     # Fetch all sections
@@ -58,7 +95,7 @@ def main():
             skipped += 1
             continue
 
-        count = generate_embeddings(sec)
+        count = generate_and_store_section_embedding(sec)
         if count:
             print(f"[{idx}/{total}] Section {sec.id}: generated {count} embeddings.")
             generated += count

@@ -57,6 +57,7 @@ backend/logs/
 backend/local_settings.py
 backend/**/local_settings.py
 backend/backend/train_openai.py
+backend/Chuck Manyard Files/
 
 # Django / Python secrets & env
 backend/.env

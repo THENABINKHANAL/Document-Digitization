@@ -9,6 +9,8 @@ from bson import ObjectId
 from .sections_views_lib2 import process_sections
 import io
 from PIL import Image
+
+
 def getImageRotation(img):
     """
     Determine the best rotation for an image based on OCR confidence.
@@ -110,7 +112,8 @@ def getImageRotation(img):
     else:
         return 0
 
-def process_images(document_id):
+
+def process_images(document_id=None, processing_context=None):
     """
     Processes all images for a given document:
     
@@ -121,13 +124,44 @@ def process_images(document_id):
     Args:
         document_id (int): The ID of the document whose images need processing.
     """
+    processing_context = processing_context or {}
     tesseract_path = os.path.join(settings.BASE_DIR, 'tesseract-ocr-5.3.0', 'tesseract.exe')
     pytesseract.pytesseract.tesseract_cmd = tesseract_path
 
-    images_folder = os.path.join(settings.MEDIA_ROOT, 'images')
-    
+    export_html_path = processing_context.get("export_html_path")
+    images_folder = processing_context.get("images_output_folder", os.path.join(settings.MEDIA_ROOT, 'images'))
+
+    if export_html_path:
+        image_records = processing_context.get("image_records", [])
+        for image_record in image_records:
+            image_path = image_record["image_path"]
+            if not os.path.exists(image_path):
+                print(f"File {image_path} not found.")
+                continue
+
+            pil_img = PilImage.open(image_path)
+            rotation = getImageRotation(pil_img)
+            if rotation != 0:
+                img_array = np.array(pil_img)
+                if rotation == 90:
+                    rotated_array = cv2.rotate(img_array, cv2.ROTATE_90_CLOCKWISE)
+                elif rotation == 180:
+                    rotated_array = cv2.rotate(img_array, cv2.ROTATE_180)
+                elif rotation == 270:
+                    rotated_array = cv2.rotate(img_array, cv2.ROTATE_90_COUNTERCLOCKWISE)
+                else:
+                    rotated_array = img_array
+
+                rotated_pil = PilImage.fromarray(rotated_array)
+                rotated_pil.save(image_path, "PNG")
+                new_width, new_height = rotated_pil.size
+                image_record["width"] = new_width
+                image_record["height"] = new_height
+
+        return process_sections(document_id=None, processing_context=processing_context)
+
     images_qs = ImageModel.objects(document=ObjectId(document_id))
-    
+
     for image_obj in images_qs:
         image_path = os.path.join(images_folder, f"{image_obj.id}.png")
         if not os.path.exists(image_path):
@@ -157,7 +191,7 @@ def process_images(document_id):
             image_obj.width = new_width
             image_obj.height = new_height
             image_obj.save()
-    
-    process_sections(document_id=document_id)
+
+    return process_sections(document_id=document_id, processing_context=processing_context)
 
 

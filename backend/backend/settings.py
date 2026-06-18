@@ -105,7 +105,7 @@ DATABASES = {
 }
 
 from mongoengine import connect
-connect('digital_forestry_document_digitizer', host='mongodb://localhost:59674/?directConnection=true')
+connect('digital_forestry_document_digitizer', host='mongodb://localhost:52957/?directConnection=true')
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators

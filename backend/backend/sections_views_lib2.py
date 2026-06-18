@@ -471,7 +471,7 @@ def post_process(sorted_blocks, img_width, img_height):
 
     return tuple_to_dict(extended)
 
-def process_sections(document_id):
+def process_sections(document_id=None, processing_context=None):
     """
     For each image associated with the document, this function:
       - Runs the LayoutParser model to detect sections.
@@ -483,8 +483,11 @@ def process_sections(document_id):
     Args:
         document_id (int): The ID of the document whose images will be processed.
     """
+    processing_context = processing_context or {}
+    export_html_path = processing_context.get("export_html_path")
+
     # Ensure the sections folder exists.
-    sections_folder = os.path.join(settings.MEDIA_ROOT, 'sections')
+    sections_folder = processing_context.get("sections_output_folder", os.path.join(settings.MEDIA_ROOT, 'sections'))
     os.makedirs(sections_folder, exist_ok=True)
 
 
@@ -512,12 +515,23 @@ def process_sections(document_id):
     cur_section_number = 0
 
     # Retrieve all images for the given document.
-    images_qs = ImageModel.objects(document=document_id)
+    if export_html_path:
+        images_qs = processing_context.get("image_records", [])
+    else:
+        images_qs = ImageModel.objects(document=document_id)
+
+    export_sections = []
     for img_obj in images_qs:
-        # Construct the full path to the saved image (assuming images are stored as "<image_id>.jpg" in media/images).
-        image_path = os.path.join(settings.MEDIA_ROOT, 'images', f"{img_obj.id}.png")
+        if export_html_path:
+            image_path = img_obj["image_path"]
+            page_number = img_obj["page_number"]
+            img_width = img_obj["width"]
+            img_height = img_obj["height"]
+        else:
+            image_path = os.path.join(settings.MEDIA_ROOT, 'images', f"{img_obj.id}.png")
+
         if not os.path.exists(image_path):
-            print(f"Image file {image_path} not found for Image ID {img_obj.id}.")
+            print(f"Image file {image_path} not found.")
             continue
 
         # Open the image using PIL.
@@ -525,7 +539,8 @@ def process_sections(document_id):
         if img_cv2 is None:
             raise RuntimeError(f"Failed to load {image_path} via cv2.imread()")
         pil_img = PilImage.open(image_path)
-        img_width, img_height = pil_img.size
+        if not export_html_path:
+            img_width, img_height = pil_img.size
 
 
 
@@ -576,6 +591,19 @@ def process_sections(document_id):
             section_img = pil_img.crop((left, top, right, bottom))
             cur_section_number += 1
 
+            if export_html_path:
+                section_filename = f"page_{page_number:04d}_section_{cur_section_number:04d}.png"
+                section_path = os.path.join(sections_folder, section_filename)
+                section_img.save(section_path, "PNG")
+                export_sections.append({
+                    "page_number": page_number,
+                    "section_number": cur_section_number,
+                    "type": section_type,
+                    "section_path": section_path,
+                })
+                print(f"Saved section image {section_filename} to {section_path}")
+                continue
+
             # Create a new Section record in the database. Save it first to generate an ID.
             new_section = Section(
                 image=img_obj,
@@ -596,7 +624,11 @@ def process_sections(document_id):
             section_img.save(section_path, "PNG")
             print(f"Saved section image {section_filename} to {section_path}")
 
-    process_section_data(document_id=document_id)
+    if export_html_path:
+        processing_context["sections_to_process"] = export_sections
+        return process_section_data(document_id=None, processing_context=processing_context)
+
+    process_section_data(document_id=document_id, processing_context=processing_context)
 
     try:
         document = DocumentModel.objects.get(id=document_id)

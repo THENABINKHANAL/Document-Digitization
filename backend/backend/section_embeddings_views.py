@@ -134,6 +134,8 @@ class SectionSemanticSearchView(APIView):
                 .order_by("-date_modified")
                 .first()
             )
+            if sd is None:
+                continue
             md_data.append(sd.content)
             sd2 = (
                 SectionData.objects(

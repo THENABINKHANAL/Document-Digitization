@@ -61,7 +61,7 @@ def _infer_review_metadata(section_data):
     )
     has_multisection_change = indirect_updates_qs.count() > 0
 
-    if last_saved_data.content != section_data.content:
+    if last_saved_data is not None and last_saved_data.content != section_data.content:
         if section_data.section_data_instruction:
             return 3, has_multisection_change
         else:

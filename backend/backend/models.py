@@ -208,8 +208,5 @@ def generate_embeddings(section, delete_previous=False):
             model_name="text-embedding-3-small"
         ).save()
 
-    # Mark this SectionData as generated
-    sd.is_generated = True
-    sd.save()
 
     return len(vectors)
