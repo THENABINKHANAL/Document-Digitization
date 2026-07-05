@@ -485,6 +485,7 @@ def process_sections(document_id=None, processing_context=None):
     """
     processing_context = processing_context or {}
     export_html_path = processing_context.get("export_html_path")
+    export_only = processing_context.get("export_only", False)
 
     # Ensure the sections folder exists.
     sections_folder = processing_context.get("sections_output_folder", os.path.join(settings.MEDIA_ROOT, 'sections'))
@@ -515,14 +516,14 @@ def process_sections(document_id=None, processing_context=None):
     cur_section_number = 0
 
     # Retrieve all images for the given document.
-    if export_html_path:
+    if export_html_path and export_only:
         images_qs = processing_context.get("image_records", [])
     else:
         images_qs = ImageModel.objects(document=document_id)
 
     export_sections = []
     for img_obj in images_qs:
-        if export_html_path:
+        if export_html_path and export_only:
             image_path = img_obj["image_path"]
             page_number = img_obj["page_number"]
             img_width = img_obj["width"]
@@ -591,7 +592,7 @@ def process_sections(document_id=None, processing_context=None):
             section_img = pil_img.crop((left, top, right, bottom))
             cur_section_number += 1
 
-            if export_html_path:
+            if export_html_path and export_only:
                 section_filename = f"page_{page_number:04d}_section_{cur_section_number:04d}.png"
                 section_path = os.path.join(sections_folder, section_filename)
                 section_img.save(section_path, "PNG")
@@ -624,7 +625,7 @@ def process_sections(document_id=None, processing_context=None):
             section_img.save(section_path, "PNG")
             print(f"Saved section image {section_filename} to {section_path}")
 
-    if export_html_path:
+    if export_html_path and export_only:
         processing_context["sections_to_process"] = export_sections
         return process_section_data(document_id=None, processing_context=processing_context)
 

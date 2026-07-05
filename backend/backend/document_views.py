@@ -3,6 +3,7 @@ import math
 import datetime
 import tempfile
 import shutil
+import shutil as shutil_lib
 from django.conf import settings
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -19,6 +20,34 @@ import threading
 from .images_views import process_images
 
 
+def create_document_from_local_pdf(source_pdf_path):
+    filename = os.path.basename(source_pdf_path)
+    filename_parts = filename.rsplit('.', 1)
+    if len(filename_parts) > 1:
+        name_without_ext = filename_parts[0]
+        extension = filename_parts[1]
+    else:
+        name_without_ext = filename
+        extension = ''
+
+    document = DocumentModel(
+        filename=name_without_ext,
+        size_in_kb=math.ceil(os.path.getsize(source_pdf_path) / 1024),
+        extension=extension,
+        file_status=1,
+    )
+    document.save()
+
+    file_directory = os.path.join(settings.MEDIA_ROOT, 'documents')
+    os.makedirs(file_directory, exist_ok=True)
+
+    new_filename = f"{document.id}.{extension}" if extension else str(document.id)
+    stored_pdf_path = os.path.join(file_directory, new_filename)
+    shutil_lib.copy2(source_pdf_path, stored_pdf_path)
+
+    return document, stored_pdf_path
+
+
 def process_pdf(file_path, document_id=None, dpi=300, processing_context=None):
     processing_context = processing_context or {}
     poppler_path = os.path.join(settings.BASE_DIR, 'poppler-23.11.0', 'Library', 'bin')
@@ -26,9 +55,11 @@ def process_pdf(file_path, document_id=None, dpi=300, processing_context=None):
     if not pages:
         print("No pages found in the PDF!")
         return
+    page_count = len(pages)
 
     export_html_path = processing_context.get("export_html_path")
-    if export_html_path:
+    export_only = processing_context.get("export_only", False)
+    if export_html_path and export_only:
         created_temp_root = False
         temp_root = processing_context.get("temp_root")
         if not temp_root:
@@ -57,7 +88,8 @@ def process_pdf(file_path, document_id=None, dpi=300, processing_context=None):
                 })
 
             processing_context["image_records"] = image_records
-            return process_images(document_id=None, processing_context=processing_context)
+            process_images(document_id=None, processing_context=processing_context)
+            return {"page_count": page_count}
         finally:
             if created_temp_root:
                 shutil.rmtree(temp_root, ignore_errors=True)
@@ -90,7 +122,8 @@ def process_pdf(file_path, document_id=None, dpi=300, processing_context=None):
     document.file_status = 2
     document.save()
 
-    return process_images(document_id=document_id, processing_context=processing_context)
+    process_images(document_id=document_id, processing_context=processing_context)
+    return {"page_count": page_count}
 
 
 

@@ -24,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-)tgfxp69*4g7%-ow6k2eg8j6$)thax5f0)nz3$)8c*!ru!oq$&"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 
 
@@ -105,7 +105,7 @@ DATABASES = {
 }
 
 from mongoengine import connect
-connect('digital_forestry_document_digitizer', host='mongodb://localhost:52957/?directConnection=true')
+connect('digital_forestry_document_digitizer', host='mongodb://localhost:61168/?directConnection=true')
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators

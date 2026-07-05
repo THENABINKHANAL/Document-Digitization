@@ -1,0 +1,1052 @@
+# Processed PDFs
+
+- SSH target: `khanaln@gautschi.rcac.purdue.edu`
+- Remote root: `/depot/idif/data/Genetic_Trials_Data`
+- DPI: 300
+- Save to DB: False
+- Remote PDFs found: 1996
+- PDFs processed and uploaded: 326
+- PDFs skipped because HTML already exists: 503
+- PDFs failed during processing: 1
+- Total pages in all PDFs: 5212
+- Total pages in skipped PDFs: 3003
+- Pages processed: 2209
+- Skipped PDFs with unknown page count: 0
+- Batches completed: 201
+
+## Batches
+
+- Batch 1: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=1 | pages=1
+- Batch 2: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 3: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 4: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 5: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=10
+- Batch 6: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=6
+- Batch 7: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 8: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 9: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 10: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 11: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=5
+- Batch 12: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 13: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 14: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=4
+- Batch 15: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 16: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=5
+- Batch 17: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 18: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 19: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 20: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 21: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=10
+- Batch 22: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 23: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=5
+- Batch 24: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 25: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 26: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 27: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=7
+- Batch 28: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=4
+- Batch 29: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 30: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 31: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 32: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 33: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=5
+- Batch 34: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 35: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 36: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 37: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 38: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=16
+- Batch 39: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 40: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 41: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=5
+- Batch 42: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 43: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 44: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=6
+- Batch 45: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=4
+- Batch 46: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 47: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=11
+- Batch 48: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 49: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=4
+- Batch 50: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 51: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 52: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 53: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 54: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=4
+- Batch 55: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 56: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 57: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 58: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 59: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=4
+- Batch 60: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 61: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 62: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=6
+- Batch 63: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=4
+- Batch 64: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 65: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=4
+- Batch 66: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 67: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 68: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=4
+- Batch 69: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 70: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 71: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 72: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=11
+- Batch 73: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=5
+- Batch 74: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 75: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=4
+- Batch 76: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 77: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=4
+- Batch 78: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 79: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=3
+- Batch 80: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=2 | pages=2
+- Batch 81: `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps` | pdfs=1 | pages=1
+- Batch 82: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota` | pdfs=2 | pages=5
+- Batch 83: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota` | pdfs=1 | pages=2
+- Batch 84: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps` | pdfs=1 | pages=28
+- Batch 85: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting A` | pdfs=1 | pages=3
+- Batch 86: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting B` | pdfs=1 | pages=5
+- Batch 87: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting E` | pdfs=1 | pages=2
+- Batch 88: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting G` | pdfs=1 | pages=1
+- Batch 89: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting H` | pdfs=1 | pages=2
+- Batch 90: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting K` | pdfs=1 | pages=1
+- Batch 91: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting O` | pdfs=1 | pages=1
+- Batch 92: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting T` | pdfs=1 | pages=4
+- Batch 93: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting U` | pdfs=1 | pages=3
+- Batch 94: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting V` | pdfs=1 | pages=4
+- Batch 95: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting W` | pdfs=1 | pages=2
+- Batch 96: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC` | pdfs=1 | pages=2
+- Batch 97: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/BIA Red Lake` | pdfs=1 | pages=24
+- Batch 98: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Carlton Co G RD` | pdfs=2 | pages=22
+- Batch 99: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Carlton Co G RD` | pdfs=1 | pages=16
+- Batch 100: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Cass Belt Hubb Cos Deep Portage` | pdfs=2 | pages=28
+- Batch 101: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Crow Wing Co Crow Wing` | pdfs=2 | pages=17
+- Batch 102: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Crow Wing Co Crow Wing` | pdfs=1 | pages=12
+- Batch 103: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/DNR Crow Wing Co` | pdfs=1 | pages=10
+- Batch 104: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Experiments` | pdfs=1 | pages=17
+- Batch 105: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/IRRB Calumet` | pdfs=1 | pages=20
+- Batch 106: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/IRRB St Louis Co` | pdfs=1 | pages=8
+- Batch 107: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Jack Pine 15 gen orchis` | pdfs=1 | pages=10
+- Batch 108: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Jack Pine Gallrust Research` | pdfs=1 | pages=15
+- Batch 109: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/MN DNR Nickerson` | pdfs=2 | pages=29
+- Batch 110: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/MN DNR Staples Long Prarie` | pdfs=1 | pages=7
+- Batch 111: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/St Louis Co Ellburg Rd` | pdfs=2 | pages=20
+- Batch 112: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/St Louis Co Ellburg Rd` | pdfs=1 | pages=17
+- Batch 113: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/U of M CFC` | pdfs=1 | pages=13
+- Batch 114: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Wausau Mosinee Barnes` | pdfs=2 | pages=25
+- Batch 115: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Wausau Mosinee Barnes` | pdfs=1 | pages=10
+- Batch 116: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/BIA Jack Pine` | pdfs=2 | pages=24
+- Batch 117: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/BIA Sand Lake Jack Pine` | pdfs=2 | pages=28
+- Batch 118: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/BIA Sand Lake Jack Pine` | pdfs=1 | pages=20
+- Batch 119: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Bemiji Plantation A` | pdfs=2 | pages=22
+- Batch 120: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Bemiji Plantation A` | pdfs=2 | pages=36
+- Batch 121: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Bemiji Plantation A` | pdfs=1 | pages=20
+- Batch 122: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Blind Lake` | pdfs=2 | pages=48
+- Batch 123: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Cushing Plantation A 1981` | pdfs=2 | pages=26
+- Batch 124: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/DNR Cotton Planting` | pdfs=1 | pages=6
+- Batch 125: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/DNR JP Bemidji` | pdfs=2 | pages=30
+- Batch 126: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Eaglehead Planting` | pdfs=2 | pages=35
+- Batch 127: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Georgia-Pacific Corp` | pdfs=1 | pages=18
+- Batch 128: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Haltburg Rd Jack Pine` | pdfs=2 | pages=18
+- Batch 129: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Kallstrom Jack Pine` | pdfs=2 | pages=26
+- Batch 130: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Kallstrom Jack Pine` | pdfs=1 | pages=9
+- Batch 131: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Link Lake JP Seed Orchard` | pdfs=2 | pages=32
+- Batch 132: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Mosinee Planting` | pdfs=1 | pages=5
+- Batch 133: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Onamia Plantation A 1981` | pdfs=2 | pages=49
+- Batch 134: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Pine Lake Nursery` | pdfs=1 | pages=19
+- Batch 135: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Potlatch Study` | pdfs=2 | pages=19
+- Batch 136: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Potlatch Study` | pdfs=1 | pages=3
+- Batch 137: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/RP COmparison Trial 2007` | pdfs=1 | pages=6
+- Batch 138: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/RP Ellsburg` | pdfs=2 | pages=38
+- Batch 139: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/RP Ellsburg` | pdfs=2 | pages=21
+- Batch 140: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/RP Growth Study` | pdfs=1 | pages=6
+- Batch 141: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine 1981 Seed Orchard Records` | pdfs=2 | pages=21
+- Batch 142: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine 1981 Seed Orchard Records` | pdfs=1 | pages=8
+- Batch 143: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine General Key List` | pdfs=2 | pages=21
+- Batch 144: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine General Key List` | pdfs=1 | pages=10
+- Batch 145: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine Grafting Records` | pdfs=2 | pages=29
+- Batch 146: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine Grafting Records` | pdfs=1 | pages=4
+- Batch 147: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine-Flowering Study` | pdfs=2 | pages=32
+- Batch 148: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Single Document Studies` | pdfs=2 | pages=12
+- Batch 149: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/BIA Red Lake WS` | pdfs=1 | pages=18
+- Batch 150: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Baldin BS Blackberry` | pdfs=2 | pages=41
+- Batch 151: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Black Spruce Keylist` | pdfs=1 | pages=10
+- Batch 152: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Blandin College SO` | pdfs=1 | pages=7
+- Batch 153: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Blandin White Spruce Prog Test Nine Mile` | pdfs=1 | pages=23
+- Batch 154: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/DNR Eaglehead` | pdfs=2 | pages=28
+- Batch 155: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/DNR Eaglehead` | pdfs=1 | pages=20
+- Batch 156: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/DNR Split Rock` | pdfs=1 | pages=11
+- Batch 157: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/DNR White Spruce Nickerson` | pdfs=2 | pages=24
+- Batch 158: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Kooching Co Big Falls` | pdfs=1 | pages=12
+- Batch 159: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Kooching Ditch 7` | pdfs=1 | pages=9
+- Batch 160: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Lake Co White Spruce Finland` | pdfs=2 | pages=28
+- Batch 161: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Lake Co White Spruce Finland` | pdfs=1 | pages=20
+- Batch 162: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/MN DNR Sturgeon Lake` | pdfs=1 | pages=24
+- Batch 163: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/MN DNR Tamarack Orchard` | pdfs=1 | pages=14
+- Batch 164: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/St Louis Co Rabbit LAke` | pdfs=1 | pages=19
+- Batch 165: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/UMN CFC Prog Test` | pdfs=1 | pages=29
+- Batch 166: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/White Spruce Progeney Test Ross Lake 1986` | pdfs=1 | pages=17
+- Batch 167: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/MN DNR Split Rock` | pdfs=1 | pages=4
+- Batch 168: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/MN DNR St Francis` | pdfs=2 | pages=10
+- Batch 169: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/ORSO WP Orchard` | pdfs=1 | pages=8
+- Batch 170: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/Rajala Itasca Co Bass Lake` | pdfs=2 | pages=22
+- Batch 171: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/Red Lake Cooks Rd` | pdfs=1 | pages=12
+- Batch 172: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/Scion Collections` | pdfs=1 | pages=8
+- Batch 173: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/St Louis Co Ellsburg Rd` | pdfs=1 | pages=8
+- Batch 174: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/St Louis WP 9894` | pdfs=2 | pages=25
+- Batch 175: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/St Louis WP 9894` | pdfs=1 | pages=7
+- Batch 176: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/USFS White Pine Prog Tests` | pdfs=2 | pages=20
+- Batch 177: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/USFS White Pine Prog Tests` | pdfs=2 | pages=18
+- Batch 178: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/USFS White Pine Prog Tests` | pdfs=2 | pages=19
+- Batch 179: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/USFS White Pine Prog Tests` | pdfs=1 | pages=13
+- Batch 180: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/White Pine Accession Nums` | pdfs=2 | pages=21
+- Batch 181: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/White Pine Accession Nums` | pdfs=1 | pages=16
+- Batch 182: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Blandin Arbo` | pdfs=2 | pages=12
+- Batch 183: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Blandin College` | pdfs=1 | pages=8
+- Batch 184: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Blandin Feeley` | pdfs=1 | pages=11
+- Batch 185: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Blandin Lattimer` | pdfs=2 | pages=14
+- Batch 186: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Blandin Wilson Lake` | pdfs=1 | pages=16
+- Batch 187: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Carlton Co Gillogy Rd` | pdfs=1 | pages=7
+- Batch 188: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/DNR A Block` | pdfs=2 | pages=29
+- Batch 189: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/DNR B Block` | pdfs=1 | pages=8
+- Batch 190: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Georgia Pacific` | pdfs=2 | pages=17
+- Batch 191: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Georgia Pacific` | pdfs=1 | pages=5
+- Batch 192: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Itasca City Wabana LK` | pdfs=1 | pages=12
+- Batch 193: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Itasca Co Fig 8 Lake` | pdfs=1 | pages=8
+- Batch 194: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Kooching City LittleFork` | pdfs=1 | pages=11
+- Batch 195: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Lake Co Two Harbors` | pdfs=1 | pages=10
+- Batch 196: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/MN DNR` | pdfs=1 | pages=14
+- Batch 197: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/MN DNR Cotton` | pdfs=2 | pages=44
+- Batch 198: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/MN DNR Split Rock` | pdfs=2 | pages=7
+- Batch 199: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Potlatch` | pdfs=2 | pages=15
+- Batch 200: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Red Lake Redby` | pdfs=1 | pages=12
+- Batch 201: `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/St Louis City Ellsburg East` | pdfs=2 | pages=12
+
+## PDF Status
+
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_DouglasFir_Heiberg_Field1966.pdf` | status=skipped_existing_html | pages=19
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_DouglasFir_Heiberg_Office1966.pdf` | status=skipped_existing_html | pages=24
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File10_SPA_RedPine_Winthrop.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File11_SPA_RedPine_Hinckley.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File12_SPA_RedPine_Houseville.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File13_SPA_DouglasFir_Cobleskill.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File14_SPA_WhiteSpruce_Worcester.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File15_SPA_WhiteSpruce_Houseville.pdf` | status=skipped_existing_html | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File1_SPA_RedPine_Worcester.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File28_JapaneseLarch-Brookfield.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File29_SO_NorwaySpruce-Cambridge_.pdf` | status=skipped_existing_html | pages=13
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File2_SPA_ScotchPine_Cobleskill.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File30_SO_JapaneseLarch-Cortland-Field.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File30_SO_JapaneseLarch-Cortland-Office.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File31_HybridLarch-Cortland.pdf` | status=skipped_existing_html | pages=17
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File31_SO_CincinatusLARCH-Cortland.pdf` | status=skipped_existing_html | pages=6
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File32_SO_EuropeanLarch-SyracuseExptSta.pdf` | status=skipped_existing_html | pages=9
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File33_SO_ColoradoBlueSpruce_SyracuseExptSta.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File34_SO_BlackCherry-SyracuseExptSta.pdf` | status=skipped_existing_html | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File35_SO_WhiteSpruce-Turin.pdf` | status=skipped_existing_html | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File36_SO_EuropeanLarch_Schenectady.pdf` | status=skipped_existing_html | pages=82
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File37_SO_LarchHybrid_SyracuseExptSta.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File38_SO_YellowPoplar_SyracuseExptSta.pdf` | status=skipped_existing_html | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File3_SPA_WhitePine_Worcester.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File4_SPA_JapaneseLarch_Bridgewater.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File5_SPA_RedPine_Worcester.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File6_SPA_JapaneseLarch_Houseville.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File7_SPA_ScotchPine_Danby.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File8_SPA_JapaneseLarch_Danby.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_File9_SPA_RedPine_ChaseLake.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_ProvStudy_DouglasFir_HeibergMemorialForest_Tully_FieldCopy.pdf` | status=skipped_existing_html | pages=89
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_ProvStudy_DouglasFir_Tully.pdf` | status=skipped_existing_html | pages=18
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/CM_RedPine_PackForest and Star Lake_Field.pdf` | status=skipped_existing_html | pages=20
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/New Scan March 2025 Larch data and more Larch tally sheets.pdf` | status=skipped_existing_html | pages=100
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/New Scan March 2025 MICHIGAN STATE CO OP PROJECT SCOTCH PINE & LARIX LEPT. PROV. STUDIES.pdf` | status=skipped_existing_html | pages=34
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/New Scan March 2025 Madison County Larch Tally Sheet.pdf` | status=skipped_existing_html | pages=30
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/New Scan March 2025 SEED SOURCE-RED PINETULLY,PACK,STAR LAKE.pdf` | status=skipped_existing_html | pages=47
+- `/depot/idif/data/Genetic_Trials_Data/United States/Chuck Manyard Files/WAPL-SAPL_Clones_Heiberg-Horseheads-TBD.pdf` | status=skipped_existing_html | pages=97
+- `/depot/idif/data/Genetic_Trials_Data/United States/Connecticut/SleepingGiant.pdf` | status=skipped_existing_html | pages=15
+- `/depot/idif/data/Genetic_Trials_Data/United States/Connecticut/lockwood-farm-chestnuts.pdf` | status=skipped_existing_html | pages=18
+- `/depot/idif/data/Genetic_Trials_Data/United States/Connecticut/lockwood-farm-map.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Illinois/Scanned Documents/Abercrombie/AbercrombieHerbicideSusceptibilityStudy.pdf` | status=skipped_existing_html | pages=6
+- `/depot/idif/data/Genetic_Trials_Data/United States/Illinois/Scanned Documents/Abercrombie/AbercrombieOverviewandSurvivabilityData.pdf` | status=skipped_existing_html | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Illinois/Scanned Documents/Abercrombie/AbercrombieSurvivabilityData.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Illinois/Scanned Documents/Freeman Spur/Freeman Spur Shortleaf and Loblolly Pine Seed Origin Trials in Southern Illinois - 27YearResults.pdf` | status=skipped_existing_html | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Illinois/Scanned Documents/Hutchins Creek/Hutchins Creek Study Plan.pdf` | status=skipped_existing_html | pages=25
+- `/depot/idif/data/Genetic_Trials_Data/United States/Illinois/Scanned Documents/Kaskaskia Experimental Forest/KaskaskiaEF - Reforestation of Old Fields.pdf` | status=skipped_existing_html | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Illinois/Scanned Documents/Kaskaskia Experimental Forest/White Pine Provenance Trial - Noblesville, OH.pdf` | status=skipped_existing_html | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Illinois/Scanned Documents/Pleasant Valley Seed Orchard/Pleasant Valley Seed Orchard - Black Walnut Provenance Trial.pdf` | status=skipped_existing_html | pages=18
+- `/depot/idif/data/Genetic_Trials_Data/United States/Illinois/Scanned Documents/Tree Improvement Center (SUI Carbondale)/Southern Illinois University - Repository Plan.pdf` | status=skipped_existing_html | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Indiana/Black Walnut Clone Bank 1 - Martell Forest - 1983 Timber Stem Form - Quality Ratings - BWCB1 to scale and with Superimposed Plot Map (JRM - 7-22-2020).pdf` | status=skipped_existing_html | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Iowa/YellowRiverSP_Iowa.pdf` | status=skipped_existing_html | pages=35
+- `/depot/idif/data/Genetic_Trials_Data/United States/Kentucky/Kentucky Scanned Documents/ClearForkCombinedFiles.pdf` | status=skipped_existing_html | pages=18
+- `/depot/idif/data/Genetic_Trials_Data/United States/Kentucky/Kentucky Scanned Documents/clear fork.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Kentucky/Kentucky Scanned Documents/clear_fork_black_walnut_prov_test.pdf` | status=skipped_existing_html | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Kentucky/Kentucky Scanned Documents/clear_fork_yellowpoplar_info.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Kentucky/Kentucky Scanned Documents/more_clear_fork_maps.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Dover Foxcroft Test/Exp 353-M-1 Location.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Dover Foxcroft Test/Exp 353-M-1 Map.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Dover Foxcroft Test/Exp 353-M-1 Metadata.pdf` | status=skipped_existing_html | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Dover Foxcroft Test/Experiment 353 Locations.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Dover Foxcroft Test/Morgenstern 1969a.pdf` | status=skipped_existing_html | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Dover Foxcroft Test/Morgenstern 1969b.pdf` | status=skipped_existing_html | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Dover Foxcroft Test/Morgenstern 1978.pdf` | status=skipped_existing_html | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Dover Foxcroft Test/Morgenstern and Mullin 1990.pdf` | status=skipped_existing_html | pages=14
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Dover Foxcroft Test/Morgenstern et al. 1987.pdf` | status=skipped_existing_html | pages=9
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Dover Foxcroft Test/Nienstaedt 1984.pdf` | status=skipped_existing_html | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/KCarter_TreeImpr.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/OttawaValleyWhiteSpruce.pdf` | status=skipped_existing_html | pages=9
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Projects.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Data sent to Paul Lupo 1.12.2010/GreenAshMetadata_AugustaME.pdf` | status=skipped_existing_html | pages=108
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1976-5.pdf` | status=skipped_existing_html | pages=131
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1976-6.pdf` | status=skipped_existing_html | pages=115
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1976-7.pdf` | status=skipped_existing_html | pages=37
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1977-11.pdf` | status=skipped_existing_html | pages=30
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1977-13.pdf` | status=skipped_existing_html | pages=64
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1977-4.pdf` | status=skipped_existing_html | pages=51
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1977-5.pdf` | status=skipped_existing_html | pages=68
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1977-6.pdf` | status=skipped_existing_html | pages=72
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1981-1.pdf` | status=skipped_existing_html | pages=181
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1981-2.pdf` | status=skipped_existing_html | pages=68
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1981-3.pdf` | status=skipped_existing_html | pages=42
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1981-4.pdf` | status=skipped_existing_html | pages=38
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1981-5.pdf` | status=skipped_existing_html | pages=44
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1982-1.pdf` | status=skipped_existing_html | pages=60
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1982-2.pdf` | status=skipped_existing_html | pages=50
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/KathyCarterTreeImprovement/Tree Improvement Scans/PLT1986-2.pdf` | status=skipped_existing_html | pages=47
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/PEF_Map.FINAL (1).pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/11.25.1959.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/11.4.1971.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/12.4.1959.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/12.9.1971.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/2.8.1960.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/3.17.1970.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/3.18.1960.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/3.20.1970.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/3.22.1963.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/3.25.1963.pdf` | status=skipped_existing_html | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/4.15.1964.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/4.18.1967.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/4.24.1963.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/4.30.1964.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/5.10.1968.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/5.11.1965.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/5.12.1967.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/5.20.1966.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/5.30.1972.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/5.4.1970.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/5.9.1969.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/6.9.1971.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/8.14.1968.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/9.1.1967.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Correspondence/white-pine weevil control 1962.pdf` | status=skipped_existing_html | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Reports and File Memo/3.13.1984.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Reports and File Memo/3.18.1971.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Reports and File Memo/8.28.1967.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Reports and File Memo/Geographic variate in eastern white pine, results in Ontario.pdf` | status=skipped_existing_html | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Reports and File Memo/Installation of stakes 3.20.1981.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Reports and File Memo/proceedings of the 12 Lakes states Forest Tree Improvement Confe.pdf` | status=skipped_existing_html | pages=9
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Work Plan and Amends/1.12.1967.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Work Plan and Amends/1.3.1967.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Work Plan and Amends/2.5.1960.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Work Plan and Amends/3.20.1981.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Work Plan and Amends/White Pine Provenance test Map.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Work Plan and Amends/Working plan 1955.pdf` | status=skipped_existing_html | pages=27
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Work Plan and Amends/seedling source map.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Work Plan and Amends/work plan addendum 1 1959.pdf` | status=skipped_existing_html | pages=26
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1960-7 White Pine Provenance/Work Plan and Amends/work plan addendum 2 1966.pdf` | status=skipped_existing_html | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/1.28.1972.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/10.19.1962.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/10.26.1962.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/1964 observations.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/3.20.1981.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/3.20.1981_001.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/3.20.1981_002.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/4.13.1962.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/4.24.1963.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/4.25.1962.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/4.29.1963.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/5.18.1962.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/5.28.1963.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/5.7.1963.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/5.9.1962.pdf` | status=skipped_existing_html | pages=6
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/6.26.1964.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/9.30.1963.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/Amendment to workplan  1962.pdf` | status=skipped_existing_html | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/establishment report.pdf` | status=skipped_existing_html | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/height tables 1966.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/mortality count 1963.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/plantation 4 Gp-1-6-1 Hybrid Spruce.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/planting plan for PEF.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/programs 3.5.1965.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/project work plan  1956.pdf` | status=skipped_existing_html | pages=21
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/questions and answers 1966.pdf` | status=skipped_existing_html | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/tree heights 1966.pdf` | status=skipped_existing_html | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/1976-6 Black Spruce/plt6-76_1977-79FirstData.pdf` | status=skipped_existing_html | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/1976-6 Black Spruce/plt6-76_1977-79SecondData.pdf` | status=skipped_existing_html | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/1976-6 Black Spruce/plt6-76_Map.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1962 White Spruce Provenance/Data/Age10HeightsNIFG-113.pdf` | status=skipped_existing_html | pages=6
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Master Data 2016/Master Data 2016/1979 Nelder/Nelder Plots/NelderMaps.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Nesowadnehunk Lake Test/Bihun and Carter 1982.pdf` | status=skipped_existing_html | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Nesowadnehunk Lake Test/Exp 353-M-2 Location.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Nesowadnehunk Lake Test/Exp 353-M-2 Map.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/Nesowadnehunk Lake Test/Exp 353-M-2 Metadata.pdf` | status=skipped_existing_html | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/UMaine Scans/UMaine/07232024.pdf` | status=skipped_existing_html | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/UMaine Scans/UMaine/07232024_001.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/UMaine Scans/UMaine/07232024_002.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/UMaine Scans/UMaine/07232024_3BaTs.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/UMaine Scans/UMaine/07232024_416 402.pdf` | status=skipped_existing_html | pages=9
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/UMaine Scans/UMaine/07232024_C’XeWX^K_j C_5^^cr_ oijjJj J^ cIa-o^ ST_(j__M4A, ^_3»7F.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/UMaine Scans/UMaine/07232024_Googl^^H.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/UMaine Scans/UMaine/07232024_Google earth.pdf` | status=skipped_existing_html | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/UMaine Scans/UMaine/07232024_cearth.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Maine/UMaine Scans/UMaine/07232024_pG^6§lffi6ar_6.'.pdf` | status=skipped_existing_html | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Dunbar_NeebishIsland_Planting_MapsOverview.pdf` | status=skipped_existing_html | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Kellogg Plantings - Brook Lodge.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Kellogg Plantings - Goodwin Angel.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Kellogg Plantings - KBS north.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Kellogg Plantings - KBS south.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Kellogg Plantings - Main.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Kellogg Plantings - OVERVIEW.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Map Albion Plantings.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Map Allegan Plantings.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Map Chatham Plantings.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Map Dunbar Plantings.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Map Roscommon Plantings.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Map TRC Plantings.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Map Wellston Plantings.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Russ Plantings - Main.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Russ Plantings - Newberg Tract.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/Kellogg Maps/Sandhill Plantings Map.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/1966 Nursery Plan.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/1968 Nursery Plan.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/54.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/54.02 new add.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/54.03.pdf` | status=skipped_existing_html | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/54.04.pdf` | status=skipped_existing_html | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/58.01.pdf` | status=skipped_existing_html | pages=9
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/60.01 Augusta Kellogg.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/60.10 dunbar.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/62.02 Q. Alba and robur.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/62.25.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/62.26.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/63.14.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/64.08.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/66.10 Hannah Farm Map.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/70.16.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/76.04.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/76.08.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/76.15.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/80.14.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/80.17.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/F2001.01 fir arboretum.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2000.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2000.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2001.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2001.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2001.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2002.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2002.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2003.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2003.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2003.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2004.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2005.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2005.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2005.06.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2005.07.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2006.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2006.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2006.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2006.04.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2006.05.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2007.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2007.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2007.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2007.04.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2007.05.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2007.06.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2007.07.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M2007.08.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M51.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M60.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M60.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M60.05.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M60.06.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M60.08.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M60.09.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M60.10.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M60.11.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M60.12.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M60.15.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M60.18.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M60.24.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.05.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.06 (2).pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.06.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.07 (2).pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.07.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.08.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.09.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.10.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.11.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.12.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.13.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.14.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.15.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.18.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.19.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.20.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.21.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.23.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.24.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.25.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.28.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.29.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.49.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.75.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.76.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.77.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M61.78.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M62.02 red oak prov Kellogg.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M62.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M62.04.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M62.06.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M62.07.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M62.08.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M62.14.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M62.15.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M62.16.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M63.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M63.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M63.05,6,7 white spruce prov Kellogg.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M63.09.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M63.10.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M63.11 white spruce Dunbar.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M63.11.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M63.12.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M63.13 Scotch pine Dunbar.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M63.17.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M63.22.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M64.01,2,3.pdf` | status=skipped_existing_html | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M64.06.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M64.07.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M64.09.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M64.11.pdf` | status=skipped_existing_html | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M65.01.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M65.02.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M65.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M65.05,6.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M65.07,8,9.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M65.10 TRC white pine.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M65.11.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M65.12,13.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M65.14.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M65.16.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.01.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.03 white pine KBS genys prov test.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.04 tamarack prov test kellogg.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.04.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.08.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.09.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.11.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.12.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.13.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.14.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.16.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.17.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.18.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.19.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.20.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.21.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.22.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.23.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.24 white pine Russ genys prov test.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.25.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M66.26.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.01 tamarack  prov test russ.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.04.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.05.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.09.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.10.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.11.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.12.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.13.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.14.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.15.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.16.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.18.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M67.6,7,8 KHP Kellogg.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.01 yellow birch Kellogg.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.02,3.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.04.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.05,6,7.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.08.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.09.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.10 hybrid walnut Russ.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.11 hybrid walnut kellogg.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.12.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.13-14 jack pine mancelona.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.15 (2).pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.15.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.16.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.17.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.18,19.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.20.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M68.21.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M69.01,2.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M69.03.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M69.04.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M69.05.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M69.06.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M69.07.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M69.08.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M69.09.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M69.10.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M69.11.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M69.12.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M69.13.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M69.14.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M69.15.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.04.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.05.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.06.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.07.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.08.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.09.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.10.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.11.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.12.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.13.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.14.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.15.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.16.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.21.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M70.22.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M71.01.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M71.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M71.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M71.04.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M71.05.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M71.06.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M71.22.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M72.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M72.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M72.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M72.04.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M72.05.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M72.06.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M72.07.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M72.08,9,10.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M73.01.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M73.02 replant.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M73.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M73.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M73.04.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M73.05.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M73.06,7,8.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M73.09.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M73.10.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M73.11.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M74.01 (2).pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M74.01.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M74.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M74.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M74.04.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M74.05 scots pine service rd.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M74.06.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.04.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.05 e w pine farm lane.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.06.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.07.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.08.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.09.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.10.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.11.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.12  e w pine service rd.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.12  e. w. pine service rd.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.13.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.14 (2).pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.14.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.17.pdf` | status=skipped_existing_html | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.18.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.21.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.24.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.25.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.26.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M75.27.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M76.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M76.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M76.03.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M76.05.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M76.06 doug fir Kellogg.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M76.09 white birch russ.pdf` | status=skipped_existing_html | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M76.16.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M76.17.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M76.18.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M77.01.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M77.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M77.03.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M77.04 bergner blue spruce.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M77.08.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M77.16.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M77.17.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M78.01.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M78.04 yellow birch prog test Tappan.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M78.05.pdf` | status=skipped_existing_html | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M78.07.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M78.16.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M78.17.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M79.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M79.09.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M79.10.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M79.11.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M79.12.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M79.14.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M79.15.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M79.16.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M79.18.pdf` | status=skipped_existing_html | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M79.20.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.01.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.02.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.03.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.04.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.05.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.06.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.10.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.11.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.12.pdf` | status=skipped_existing_html | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.13.pdf` | status=skipped_existing_html | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.16.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.20.pdf` | status=skipped_existing_html | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.21.pdf` | status=failed_missing_html | pages=unknown | error=Expected processed HTML was not created: C:\Users\Public\ocr\server\backend\remote_pdf_batches_c25gwa4e\batch_0001\pdfs\M80.21_processed.html
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.24.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.25.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.26.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M80.27.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.04.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.05 walnut Upjohn.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.06 walnut Upjohn.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.07.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.08.pdf` | status=processed | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.09.pdf` | status=processed | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.10.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.11.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.13.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.16.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.17 sweetgum Russ.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.18 sweetgum Russ.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.19 sweetgum Kellogg.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.20.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M81.22.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.01.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.02 aspen sandhill.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.04 engelmann spruce Sandhill.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.05.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.06 honeylocust Bergner.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.07.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.08.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.09.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.12.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.13.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.14.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.15.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.16.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.17.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.18.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.19.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.20.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.21.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.23.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.24.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M82.25.pdf` | status=processed | pages=9
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.01.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.02.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.03.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.04.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.05.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.06.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.07.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.08.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.09.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.10.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.11.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.12.pdf` | status=processed | pages=6
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.13.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.14.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.15.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.16.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.17.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.18.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.19.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.20.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.21.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.22.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.23.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.24.pdf` | status=processed | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.25.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M83.26.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M84.01.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M84.02 red eng white oak Kellogg.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M84.03.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M84.04.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M84.05.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M84.07.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M84.08.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M84.09.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M84.10.pdf` | status=processed | pages=15
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M84.11.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.01.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.02.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.03 english oak kellogg.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.04 larch spp sandhill.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.05 black locust sandhill.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.06.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.07.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.08.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.09.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.10.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.11.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.12.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.15.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.16.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.17.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.18.pdf` | status=processed | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.19.pdf` | status=processed | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M85.20.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M86.01.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M86.02 doug-fir Russ.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M86.03 doug fir Goodwin Angel.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M86.04 doug-fir UPTIC.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M86.05.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M87.01.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M87.02.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M87.03.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M88.01.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M88.02.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M88.03.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M88.04,.05.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M88.06.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M89.01.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M89.02.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M89.03.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M89.04.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M89.05.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M89.06.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M89.07.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M89.08.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M89.09.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M89.10.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M89.11.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M89.12.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M90.01.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M90.02 Blue x Engelmann spruce Sandhill.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M90.03.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M91.02.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M91.03.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M91.04.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M91.05.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M91.06.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M92.01.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M92.02.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M92.03.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M92.04.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M92.05.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M92.06.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M92.07 black locust Albion.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M92.08.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M92.09.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M92.10.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M92.11.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M92.13.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M93.01.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M93.02.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M94.01.pdf` | status=processed | pages=9
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M94.02.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M94.03.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M94.04.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M94.06.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M94.07.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M95.01.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M95.02.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M96.01.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M97.01.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M97.02.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M97.03.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M98.01.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M98.02.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M98.03.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M98.04.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M99.01.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/M99.02.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Michigan/PDF Plantation Maps/Woldumar Elm Map.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/CFC_HWRC_ProjectProposalAndRecordForm_Shupe.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Forestry Center Planting maps.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Forestry Center Planting maps[2305843009214450957].pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet_Scanned_Field_Data_Sheets_PDFs.pdf` | status=processed | pages=28
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting A/PlantingA_DataSheet.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting B/PlantingB_DataSheet.pdf` | status=processed | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting E/PlantingE_DataSheet.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting G/PlantingG_DataSheet.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting H/PlantingH_DataSheet.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting K/PlantingK_DataSheet.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting O/PlantingO_DataSheet.pdf` | status=processed | pages=1
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting T/PlantingT_DataSheet.pdf` | status=processed | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting U/PlantingU_DataSheet.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting V/PlantingV_DataSheet.pdf` | status=processed | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/Cloquet Field Maps/Cloquet Planting W/PlantingW_DataSheet.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Visit to Cloquet for Genetics Directory project.pdf` | status=processed | pages=2
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/BIA Red Lake/10092024_150 ]ack pine open-pollinated families from Minnesota a.pdf` | status=processed | pages=24
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Carlton Co G RD/10092024_92.1 A 95.1 A 96.1 A 97.1A 99.1 A 102,1A 104.1A 106.1A .pdf` | status=processed | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Carlton Co G RD/10092024_Planted_.pdf` | status=processed | pages=14
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Carlton Co G RD/10092024_Seed Number Zone.pdf` | status=processed | pages=16
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Cass Belt Hubb Cos Deep Portage/10092024_604.1031 601.1026 112.1030.pdf` | status=processed | pages=14
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Cass Belt Hubb Cos Deep Portage/10092024_OF FAMILIES_CLONES_ 194 SIZE (AC)_ 3.4.pdf` | status=processed | pages=14
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Crow Wing Co Crow Wing/10092024_459.1010.pdf` | status=processed | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Crow Wing Co Crow Wing/10092024_721.1001.pdf` | status=processed | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Crow Wing Co Crow Wing/10092024_raCORD_ 13.pdf` | status=processed | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/DNR Crow Wing Co/05011999_Crow Wing Co._Minnesota DNR.pdf` | status=processed | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Experiments/10092024_Seed source effects on growth of jack pine in Minnesota.pdf` | status=processed | pages=17
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/IRRB Calumet/10092024_SPACING_ 6X6ft.pdf` | status=processed | pages=20
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/IRRB St Louis Co/07091999_PLANTING_ Ellsburg Rd. East.pdf` | status=processed | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Jack Pine 15 gen orchis/06032011_PLANTING_ County Line East.pdf` | status=processed | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Jack Pine Gallrust Research/10092024_Oh)eJ_.pdf` | status=processed | pages=15
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/MN DNR Nickerson/10092024_47 451.1011.pdf` | status=processed | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/MN DNR Nickerson/10092024_DATE_ 03_17_94 RECORD_ 11.pdf` | status=processed | pages=18
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/MN DNR Staples Long Prarie/05181984_Minnesota DNR.pdf` | status=processed | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/St Louis Co Ellburg Rd/05101988_SPECIES_ Jack pine.pdf` | status=processed | pages=6
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/St Louis Co Ellburg Rd/10092024_253.1133.pdf` | status=processed | pages=14
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/St Louis Co Ellburg Rd/10092024_53..pdf` | status=processed | pages=17
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/U of M CFC/10092024_DATE_ 06_13_89 RECORD_ 46.pdf` | status=processed | pages=13
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Wausau Mosinee Barnes/10092024_828.1023.pdf` | status=processed | pages=20
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Wausau Mosinee Barnes/10092024_Patch scarified.pdf` | status=processed | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Jack Pine/Wausau Mosinee Barnes/10092024_See.pdf` | status=processed | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/BIA Jack Pine/10082024_3tO 3^r.pdf` | status=processed | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/BIA Jack Pine/10082024_LOCATION_ Vilas County, Wisconsin. 2.5 miles north  on .pdf` | status=processed | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/BIA Sand Lake Jack Pine/10082024_'^37.pdf` | status=processed | pages=14
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/BIA Sand Lake Jack Pine/10082024_849.1007.pdf` | status=processed | pages=14
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/BIA Sand Lake Jack Pine/10082024_Wisconsin..pdf` | status=processed | pages=20
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Bemiji Plantation A/10082024_Material;.pdf` | status=processed | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Bemiji Plantation A/10082024_WS X2X.pdf` | status=processed | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Bemiji Plantation A/Bemidji Jack Pine 1984_1.pdf` | status=processed | pages=14
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Bemiji Plantation A/Bemidji Jack Pine 1984_2.pdf` | status=processed | pages=22
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Bemiji Plantation A/Bemidji Jack Pine 1984_3.pdf` | status=processed | pages=20
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Blind Lake/Blind Lake Old Maps.pdf` | status=processed | pages=21
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Blind Lake/Blind Lake Planting Field Sheets.pdf` | status=processed | pages=27
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Cushing Plantation A 1981/10082024_219 lOfr,.pdf` | status=processed | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Cushing Plantation A 1981/Cushing Plantation A(1981)_1.pdf` | status=processed | pages=14
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/DNR Cotton Planting/Cotton Planting.pdf` | status=processed | pages=6
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/DNR JP Bemidji/10082024_120.1014.pdf` | status=processed | pages=13
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/DNR JP Bemidji/10082024_DATE_ 06_25_92 RECORD_ 9.pdf` | status=processed | pages=17
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Eaglehead Planting/Eaglehead Plantation B 1981.pdf` | status=processed | pages=18
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Eaglehead Planting/Eaglehead Seed Orchard.pdf` | status=processed | pages=17
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Georgia-Pacific Corp/GP Corp 1990_1.pdf` | status=processed | pages=18
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Haltburg Rd Jack Pine/Haltburg Rd 2.pdf` | status=processed | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Haltburg Rd Jack Pine/PLANTING_ Haltburg Rd..pdf` | status=processed | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Kallstrom Jack Pine/10082024_230.1135 259.1102 216.1222.pdf` | status=processed | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Kallstrom Jack Pine/10082024_DESIGN_ 4-tree row plots, five replications SPACING_ NO.pdf` | status=processed | pages=16
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Kallstrom Jack Pine/KALLSTROM JACK PINE SEED ORCHARD PRDSENY TEST.pdf` | status=processed | pages=9
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Link Lake JP Seed Orchard/10082024_DATE PLANTED_ 05_22_84 MATERIAL USED_ 170 jack pine ope.pdf` | status=processed | pages=17
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Link Lake JP Seed Orchard/10082024_XXX.pdf` | status=processed | pages=15
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Mosinee Planting/Mosinee 1985.pdf` | status=processed | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Onamia Plantation A 1981/Onamia Plantation A(1981).pdf` | status=processed | pages=30
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Onamia Plantation A 1981/Onamia Plantation Mortality Survey.pdf` | status=processed | pages=19
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Pine Lake Nursery/10082024_LEGALS_ SE Sec. 6, T38N, R5E LOCATION_ Nekoosa's Pine L.pdf` | status=processed | pages=19
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Potlatch Study/Gillogy.pdf` | status=processed | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Potlatch Study/Potlatch 1981.pdf` | status=processed | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Potlatch Study/Updated Maps.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/RP COmparison Trial 2007/Red pine comparison trial 2007 Beltrami County.pdf` | status=processed | pages=6
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/RP Ellsburg/Ellsburg 1990 Heights_1.pdf` | status=processed | pages=20
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/RP Ellsburg/Ellsburg 1990 Heights_2.pdf` | status=processed | pages=18
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/RP Ellsburg/Ellsburg 1990 Heights_3.pdf` | status=processed | pages=14
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/RP Ellsburg/RP Ellsburg Study.pdf` | status=processed | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/RP Growth Study/Project Record.pdf` | status=processed | pages=6
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine 1981 Seed Orchard Records/1979 Red Pine Seed Data.pdf` | status=processed | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine 1981 Seed Orchard Records/1984 Update Red Pine Seed Data.pdf` | status=processed | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine 1981 Seed Orchard Records/Red Pine Seed Data Info.pdf` | status=processed | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine General Key List/10082024_,..pdf` | status=processed | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine General Key List/10082024_45 06 43 32 43 32 43 34 44 46 43 45 43 45.pdf` | status=processed | pages=14
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine General Key List/10082024_Lat..pdf` | status=processed | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine Grafting Records/10082024.pdf` | status=processed | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine Grafting Records/RP Scion Collection 2003.pdf` | status=processed | pages=18
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine Grafting Records/Scion Collection 2009.pdf` | status=processed | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine-Flowering Study/Flowering Study.pdf` | status=processed | pages=15
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Red Pine-Flowering Study/Flowering Summary.pdf` | status=processed | pages=17
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Single Document Studies/Gillogly Rd Grafted 2011.pdf` | status=processed | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/Red Pine and Abandoned Orchards/Single Document Studies/Red Pine Pollen Collection 2008.pdf` | status=processed | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/BIA Red Lake WS/10082024_SPECIES_ White spruce.pdf` | status=processed | pages=18
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Baldin BS Blackberry/10082024_DESIGN_ Sets in blocks. Three seedlings of 50 families .pdf` | status=processed | pages=15
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Baldin BS Blackberry/10082024_Rep 4 ..^pt 1..pdf` | status=processed | pages=26
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Black Spruce Keylist/10082024_Chris Peterson Chris Peterson Chris Peterson Chris Pete.pdf` | status=processed | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Blandin College SO/10082024_ORGANI2^TION_ Blandin Paper Co..pdf` | status=processed | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Blandin White Spruce Prog Test Nine Mile/10082024_SOILS_.pdf` | status=processed | pages=23
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/DNR Eaglehead/10082024_DESIGN_ Sets in blocks. Three seedlings of 50 families .pdf` | status=processed | pages=15
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/DNR Eaglehead/10082024_EAGLEHEAD BLACK SPRUCE SEED ORCHARD MAP DATE 06_30_88.pdf` | status=processed | pages=13
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/DNR Eaglehead/10082024_Rep 1.pdf` | status=processed | pages=20
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/DNR Split Rock/10082024_NO. OF FAMILIES_CLONES_ 20 SIZE (AC)_ 2.4.pdf` | status=processed | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/DNR White Spruce Nickerson/10082024_DATE; 08_23_93 RECORD; 3.pdf` | status=processed | pages=18
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/DNR White Spruce Nickerson/10082024_ii. ^ Iho ii£ so l!P_ 1^0.pdf` | status=processed | pages=6
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Kooching Co Big Falls/10082024_SIZE (AC)_ 2.3.pdf` | status=processed | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Kooching Ditch 7/10082024_DATE_ 12_14_98 RECORD_ 32.pdf` | status=processed | pages=9
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Lake Co White Spruce Finland/10082024_7r 7r.pdf` | status=processed | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Lake Co White Spruce Finland/10082024_DATE_ 09_04_90 RECORD_ 5.pdf` | status=processed | pages=20
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/Lake Co White Spruce Finland/10082024_XXX.pdf` | status=processed | pages=20
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/MN DNR Sturgeon Lake/05011979_Breel.pdf` | status=processed | pages=24
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/MN DNR Tamarack Orchard/10082024_Introduction.pdf` | status=processed | pages=14
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/St Louis Co Rabbit LAke/10082024_SIZE (AC)_ 2.4.pdf` | status=processed | pages=19
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/UMN CFC Prog Test/10082024_Set 2.pdf` | status=processed | pages=29
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/WS Progeney Test BS, Tama, NS/White Spruce Progeney Test Ross Lake 1986/10082024_DATE PLANTED_ 05_06_86 MATERIAL USED_ 144 white spruce .pdf` | status=processed | pages=17
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/MN DNR Split Rock/10092024_ORGANIZATION_ Minnesota DNR SPECIES_ White pine ORCHARD.pdf` | status=processed | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/MN DNR St Francis/10092024_LOCATION_ Sand Dunes State Forest, Sherburne Co., off  .pdf` | status=processed | pages=6
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/MN DNR St Francis/10092024_SIZE (AC)_ 3.0.pdf` | status=processed | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/ORSO WP Orchard/10092024___ tJOR _RCL.tV.1 Sp.pdf` | status=processed | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/Rajala Itasca Co Bass Lake/09252017_Planting_ Bass Lake Species; White pine.pdf` | status=processed | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/Rajala Itasca Co Bass Lake/10092024_FOR.pdf` | status=processed | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/Red Lake Cooks Rd/10092024_pjeijOJO 9U!d ai!MM 9-in;nj.pdf` | status=processed | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/Scion Collections/10092024_MIIViVESOTA TREE IMPROVEMENT CO-OPERATIVE.pdf` | status=processed | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/St Louis Co Ellsburg Rd/05021990_SPECIES_ White pine.pdf` | status=processed | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/St Louis WP 9894/10092024_1990.pdf` | status=processed | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/St Louis WP 9894/10092024_1991.pdf` | status=processed | pages=14
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/St Louis WP 9894/10092024_iron range resources and rehabililallon board mineland .pdf` | status=processed | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/USFS White Pine Prog Tests/10092024_1983.pdf` | status=processed | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/USFS White Pine Prog Tests/10092024_1983_001.pdf` | status=processed | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/USFS White Pine Prog Tests/10092024_Date.pdf` | status=processed | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/USFS White Pine Prog Tests/10092024_Date_001.pdf` | status=processed | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/USFS White Pine Prog Tests/10092024_Reviewed By_.pdf` | status=processed | pages=9
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/USFS White Pine Prog Tests/10092024_WHITE PINE EVALUATION PLANATATION SUPERIOR 1984.pdf` | status=processed | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/USFS White Pine Prog Tests/10092024_White Pine Evaluation Sites.pdf` | status=processed | pages=13
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/White Pine Accession Nums/10092024_State of Illinois.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/White Pine Accession Nums/10092024_^535 -536.pdf` | status=processed | pages=18
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Pine/White Pine Accession Nums/10092024__21_66.pdf` | status=processed | pages=16
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Blandin Arbo/05011976_UPM -Blandin.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Blandin Arbo/10092024_Jim Marschall Blandin Lands and Forests POBox 407 Grand.pdf` | status=processed | pages=9
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Blandin College/04272001_ORGANIZATION_ UPM -Blandin.pdf` | status=processed | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Blandin Feeley/05242005_Feeley 2nd gen population.pdf` | status=processed | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Blandin Lattimer/10092024_Material; 239 white spruce mother-tree lines; 2-2 stock.pdf` | status=processed | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Blandin Lattimer/10092024_ORGANIZATION_ Blandin Paper Co. SPECIES_ White Spruce O.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Blandin Wilson Lake/10092024_Minnesota Tree Improvement Cooperative Project White sp.pdf` | status=processed | pages=16
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Carlton Co Gillogy Rd/06262003_tlatchl.pdf` | status=processed | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/DNR A Block/10092024_DATE_ 03_07_94 RECORD_ 42.pdf` | status=processed | pages=22
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/DNR A Block/10092024_STATE OF DEPARTMENT OF NATURAL RESOURCES.pdf` | status=processed | pages=7
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/DNR B Block/10092024_DATE; 03_03_94 RECORD_ 43.pdf` | status=processed | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Georgia Pacific/10092024_1-_.pdf` | status=processed | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Georgia Pacific/10092024_BLOCK 3D.pdf` | status=processed | pages=6
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Georgia Pacific/10092024_Soils.pdf` | status=processed | pages=5
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Itasca City Wabana LK/05202003_PLANTING_ Wabana Lake.pdf` | status=processed | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Itasca Co Fig 8 Lake/10092024_SPECIES_ White spruce.pdf` | status=processed | pages=8
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Kooching City LittleFork/10092024_Minnesota Tree Improvement Cooperative Project White sp.pdf` | status=processed | pages=11
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Lake Co Two Harbors/01201994_Two Harbors.pdf` | status=processed | pages=10
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/MN DNR/10092024_Design_ Randomized complete block Spacing_ 8x8 No. of F.pdf` | status=processed | pages=14
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/MN DNR Cotton/05011977_Cotton.pdf` | status=processed | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/MN DNR Cotton/10092024_MATERIAL USED_ 105 clones from Southeastern Ontario,  C.pdf` | status=processed | pages=32
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/MN DNR Split Rock/05302006_Owner_.pdf` | status=processed | pages=4
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/MN DNR Split Rock/08162004_Minnesota DNR.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Potlatch/06111998_Thanks!! Tom Mum.pdf` | status=processed | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Potlatch/10092024_Date; 06_14_93 Record_ 5.pdf` | status=processed | pages=3
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/Red Lake Redby/06142004_spruce LEGALS; NW1_4NW1_4 Sec. 8, T150, R33 LOCATION_ _.pdf` | status=processed | pages=12
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/St Louis City Ellsburg East/10092024_Location!.pdf` | status=processed | pages=6
+- `/depot/idif/data/Genetic_Trials_Data/United States/Minnesota/MTIC/White Spruce/St Louis City Ellsburg East/10222007_13_23.pdf` | status=processed | pages=6

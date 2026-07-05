@@ -129,9 +129,10 @@ def process_images(document_id=None, processing_context=None):
     pytesseract.pytesseract.tesseract_cmd = tesseract_path
 
     export_html_path = processing_context.get("export_html_path")
+    export_only = processing_context.get("export_only", False)
     images_folder = processing_context.get("images_output_folder", os.path.join(settings.MEDIA_ROOT, 'images'))
 
-    if export_html_path:
+    if export_html_path and export_only:
         image_records = processing_context.get("image_records", [])
         for image_record in image_records:
             image_path = image_record["image_path"]

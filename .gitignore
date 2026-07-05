@@ -101,3 +101,6 @@ frontend/**/.env.*
 *.log
 *.tmp
 *.temp
+*.pub
+
+backend/remote_pdf_*/

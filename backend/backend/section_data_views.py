@@ -625,8 +625,9 @@ def write_combined_html_output(section_results, output_html_path, document_title
 def process_section_data(document_id=None, processing_context=None):
     processing_context = processing_context or {}
     export_html_path = processing_context.get("export_html_path")
+    export_only = processing_context.get("export_only", False)
 
-    if export_html_path:
+    if export_html_path and export_only:
         sections_to_process = processing_context.get("sections_to_process", [])
     else:
         images_qs = ImageModel.objects(document=document_id)
@@ -640,7 +641,7 @@ def process_section_data(document_id=None, processing_context=None):
 
     def _process_one_section(section_obj):
         try:
-            if export_html_path:
+            if export_html_path and export_only:
                 section_image_path = section_obj["section_path"]
                 section_type = section_obj["type"]
             else:
@@ -661,33 +662,44 @@ def process_section_data(document_id=None, processing_context=None):
                     generated_html = generate_html(None, Image.open(section_image_path))
                     if section_type == 4 and "<table>" in generated_html:
                         section_type = 3
-                        if not export_html_path:
+                        if not export_only:
                             section_obj.type = 3
                             section_obj.save()
 
                     if section_type == 4:
                         if not check_for_image(Image.open(section_image_path)):
                             section_type = 0
-                            if not export_html_path:
+                            if not export_only:
                                 section_obj.type = 0
                                 section_obj.save()
                 else:
                     generated_html = generate_html(None, Image.open(section_image_path))
                     if "<table>" in generated_html:
                         section_type = 3
-                        if not export_html_path:
+                        if not export_only:
                             section_obj.type = 3
                             section_obj.save()
                         generated_html = generate_html(None, Image.open(section_image_path))
 
             if export_html_path:
+                if export_only:
+                    export_results.append({
+                        "page_number": section_obj["page_number"],
+                        "section_number": section_obj["section_number"],
+                        "type": section_type,
+                        "html": generated_html,
+                    })
+                    print(f"COLLECTING: Exporting HTML for page {section_obj['page_number']} section {section_obj['section_number']}")
+                    return
+
                 export_results.append({
-                    "page_number": section_obj["page_number"],
-                    "section_number": section_obj["section_number"],
+                    "page_number": section_obj.image.image_number + 1,
+                    "section_number": section_obj.section_number,
                     "type": section_type,
                     "html": generated_html,
                 })
-                print(f"COLLECTING: Exporting HTML for page {section_obj['page_number']} section {section_obj['section_number']}")
+
+            if export_only:
                 return
 
             # Save markdown
@@ -717,7 +729,7 @@ def process_section_data(document_id=None, processing_context=None):
             generate_and_store_section_embedding(section_obj)
         except Exception as e:
             # Keep going even if one section fails
-            if export_html_path:
+            if export_html_path and export_only:
                 print(f"Error processing export section {section_obj.get('section_path')}: {e}")
             else:
                 print(f"Error processing section {section_obj.id}: {e}")
