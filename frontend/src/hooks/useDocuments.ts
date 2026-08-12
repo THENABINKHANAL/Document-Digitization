@@ -32,11 +32,11 @@ export const useDocuments = (autoLoad = true) => {
     }
   };
 
-  const handleUpload = async (document: File) => {
+  const handleUpload = async (document: File, uploadInstruction = '') => {
     //setLoading(true);
     setError(null);
     try {
-      await uploadDocument(document);
+      await uploadDocument(document, uploadInstruction);
       // update state accordingly
       loadDocuments(false)
     } catch (err: any) {

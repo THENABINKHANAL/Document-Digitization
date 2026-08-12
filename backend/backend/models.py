@@ -1,8 +1,11 @@
 import datetime
+import os
 import re
 from dotenv import load_dotenv
+from pathlib import Path
 
 from openai import OpenAI
+from django.conf import settings
 
 from mongoengine import (
     Document,
@@ -30,6 +33,9 @@ MAX_SPLITS = 5  # maximum recursive splits for token errors
 load_dotenv()
 
 client = OpenAI()
+_dinov2_model = None
+_dinov2_processor = None
+_dinov2_model_key = None
 
 def _embed_text(text, model="text-embedding-3-small"):
     """
@@ -80,6 +86,8 @@ class DocumentModel(Document):
     extension = StringField(max_length=10, required=True)
     date_uploaded = DateTimeField(default=datetime.datetime.utcnow)
     file_status = IntField(default=1, choices=FILE_STATUS_CHOICES)
+    upload_instruction = StringField(required=False)
+    original_pdf_process_instruction = StringField(required=False, default="")
 
     def __str__(self):
         return self.filename
@@ -175,6 +183,97 @@ class SectionEmbedding(Document):
     def __str__(self):
         return f"Embedding for Section {self.section.id} ({self.model_name})"
 
+
+class SectionImageEmbedding(Document):
+    """
+    Stores image feature vectors for each Section using a pretrained vision model.
+    One vector is expected per section image.
+    """
+    section = ReferenceField(Section, reverse_delete_rule=CASCADE, required=True)
+    embedding = ListField(FloatField(), required=True)
+    model_name = StringField(required=True, default="facebook/dinov2-base")
+    created_at = DateTimeField(default=datetime.datetime.utcnow)
+
+    meta = {
+        'indexes': [
+            'embedding',
+        ]
+    }
+
+    def __str__(self):
+        return f"Image embedding for Section {self.section.id} ({self.model_name})"
+
+
+def _get_section_image_path(section):
+    return Path(settings.MEDIA_ROOT) / "sections" / f"{section.id}.png"
+
+
+def _get_dinov2_components():
+    """
+    Lazily load DINOv2 from a local path or from an existing HF cache.
+    """
+    global _dinov2_model, _dinov2_processor, _dinov2_model_key
+
+    model_key = os.getenv("DINOV2_MODEL_PATH") or os.getenv("DINOV2_MODEL_ID", "facebook/dinov2-base")
+    if _dinov2_model is not None and _dinov2_processor is not None and _dinov2_model_key == model_key:
+        return _dinov2_processor, _dinov2_model
+
+    try:
+        import torch
+        from transformers import AutoImageProcessor, AutoModel
+    except ImportError as exc:
+        raise RuntimeError(
+            "DINOv2 image embeddings require 'torch', 'Pillow', and 'transformers' "
+            "in the backend environment."
+        ) from exc
+
+    local_model_path = os.getenv("DINOV2_MODEL_PATH")
+    model_name = local_model_path or os.getenv("DINOV2_MODEL_ID", "facebook/dinov2-base")
+    local_files_only = os.getenv("DINOV2_LOCAL_FILES_ONLY", "true").lower() != "false"
+
+    _dinov2_processor = AutoImageProcessor.from_pretrained(
+        model_name,
+        local_files_only=local_files_only,
+    )
+    _dinov2_model = AutoModel.from_pretrained(
+        model_name,
+        local_files_only=local_files_only,
+    )
+    device = os.getenv("DINOV2_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")
+    _dinov2_model.to(device)
+    _dinov2_model.eval()
+    _dinov2_model_key = model_key
+    return _dinov2_processor, _dinov2_model
+
+
+def get_image_embedding(image_path):
+    """
+    Return a normalized DINOv2 embedding vector for a section image.
+    """
+    try:
+        import torch
+        import torch.nn.functional as F
+        from PIL import Image
+    except ImportError as exc:
+        raise RuntimeError(
+            "DINOv2 image embeddings require 'torch' and 'Pillow' in the backend environment."
+        ) from exc
+
+    processor, model = _get_dinov2_components()
+    image = Image.open(image_path).convert("RGB")
+    inputs = processor(images=image, return_tensors="pt")
+    device = next(model.parameters()).device
+    inputs = {key: value.to(device) for key, value in inputs.items()}
+
+    with torch.no_grad():
+        outputs = model(**inputs)
+        pooled = getattr(outputs, "pooler_output", None)
+        if pooled is None:
+            pooled = outputs.last_hidden_state[:, 0]
+        normalized = F.normalize(pooled, p=2, dim=1)
+
+    return normalized[0].detach().cpu().tolist(), getattr(model.config, "_name_or_path", "facebook/dinov2-base")
+
 def generate_embeddings(section, delete_previous=False):
     """
     Generate and store embeddings for the newest ungenerated SectionData of type 1.
@@ -210,3 +309,27 @@ def generate_embeddings(section, delete_previous=False):
 
 
     return len(vectors)
+
+
+def generate_image_embeddings(section, delete_previous=False):
+    """
+    Generate and store a DINOv2 embedding for the section image.
+    Returns the number of image embeddings saved.
+    """
+    if delete_previous:
+        SectionImageEmbedding.objects(section=section).delete()
+
+    image_path = _get_section_image_path(section)
+    if not image_path.exists():
+        return 0
+
+    vector, model_name = get_image_embedding(image_path)
+    if not vector:
+        return 0
+
+    SectionImageEmbedding(
+        section=section,
+        embedding=vector,
+        model_name=model_name,
+    ).save()
+    return 1

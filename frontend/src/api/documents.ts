@@ -8,6 +8,7 @@ export interface DocumentType {
   extension: string;
   date_uploaded: string;
   file_status: number;
+  upload_instruction?: string;
   file?: string;
 }
 
@@ -19,9 +20,13 @@ export const fetchDocuments = async (): Promise<DocumentType[]> => {
   return await response.json();
 };
 
-export const uploadDocument = async (file: File): Promise<DocumentType> => {
+export const uploadDocument = async (
+  file: File,
+  uploadInstruction = ''
+): Promise<DocumentType> => {
   const formData = new FormData();
   formData.append('file', file);
+  formData.append('upload_instruction', uploadInstruction);
   
   const response = await fetch(`${API_BASE_URL}/upload-document/`, {
     method: 'POST',

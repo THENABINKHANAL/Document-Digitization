@@ -9,12 +9,29 @@ import { EyeOutlined, EyeInvisibleOutlined, HistoryOutlined } from '@ant-design/
 import { Tooltip } from 'antd';
 import { diffWords } from 'diff';
 import HistoryModal from './HistoryModal';
-import { SectionHistory, submitReview, fetchReviewIssues } from '../api/sections';
+import {
+  SectionHistory,
+  submitReview,
+  fetchReviewIssues,
+  fetchDocumentSimilarity,
+  DocumentSimilarityResponse,
+} from '../api/sections';
+import DocumentSimilarityModal from './DocumentSimilarityModal';
 
 import "./HTMLDataviewerElem.css";
 import VisualizationModal from './VisualizationModal';
 
 const { TextArea } = Input;
+
+const bboxTypeMapping: Record<number, string> = {
+  0: 'text',
+  1: 'title',
+  2: 'text',
+  3: 'table',
+  4: 'figure',
+};
+
+const getNormalizedSectionType = (type?: number) => bboxTypeMapping[type ?? -1] || 'section';
 
 interface SaveState {
   loading: boolean;
@@ -54,7 +71,7 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
   feedbackVisibleState: feedbackVisibleStateProp,
 }) => {
   const { state } = useStore();
-  const { previousSaves, headerTitle } = state;
+  const { previousSaves } = state;
 
   const { handleUpdate } = useSectionUpdate();
   const [saveState, setSaveState] = useState<SaveState>({ loading: false, dropdownVisible: false });
@@ -66,6 +83,12 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
   const [historyVisible, setHistoryVisible] = useState(false);
   const [visualizationVisible, setVisualizationVisible] = useState(false);
   const [visLoadData, setVisLoadData] = useState({});
+  const [similarityVisible, setSimilarityVisible] = useState(false);
+  const [similarityLoading, setSimilarityLoading] = useState(false);
+  const [similarityData, setSimilarityData] = useState<DocumentSimilarityResponse | null>(null);
+  const [selectedSimilaritySectionIds, setSelectedSimilaritySectionIds] = useState<string[]>([]);
+  const [similarityPreviewMode, setSimilarityPreviewMode] = useState<'document' | 'type'>('document');
+  const DEFAULT_PAGE_SELECTION_THRESHOLD = 0.78;
 
   const [instructions, setInstructions] = useState<string>('');
 
@@ -125,6 +148,87 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
 
   const handleSave = () => {
     setSaveState({ loading: true, dropdownVisible: true });
+  };
+
+  const openDocumentSimilarityPreview = async () => {
+    setSaveState({ loading: false, dropdownVisible: false });
+    setSimilarityPreviewMode('document');
+    setSelectedSimilaritySectionIds([]);
+    setSimilarityVisible(true);
+    setSimilarityLoading(true);
+
+    try {
+      const result = await fetchDocumentSimilarity(htmlData.id);
+      setSimilarityData(result);
+
+      const matchScoreMap = new Map<string, number>();
+      result.matches.forEach((match) => {
+        if (typeof match.score === 'number') {
+          matchScoreMap.set(match.section_id, match.score);
+        }
+      });
+
+      const defaultSelectedSectionIds = (((state as any).images || []) as Array<any>)
+        .flatMap((image) => {
+          const sections = (image.sections || []) as Array<any>;
+          const selectableSections = sections.filter((section) => section.id !== htmlData.id);
+          const pageTopScore = selectableSections.reduce<number | null>((maxScore, section) => {
+            const score = matchScoreMap.get(section.id);
+            if (typeof score !== 'number') {
+              return maxScore;
+            }
+            return maxScore === null ? score : Math.max(maxScore, score);
+          }, null);
+
+          if (pageTopScore === null || pageTopScore < DEFAULT_PAGE_SELECTION_THRESHOLD) {
+            return [];
+          }
+
+          return selectableSections.map((section) => section.id);
+        });
+
+      setSelectedSimilaritySectionIds(defaultSelectedSectionIds);
+    } catch (error: any) {
+      setSimilarityVisible(false);
+      message.error(error?.message || 'Failed to load document similarity preview');
+    } finally {
+      setSimilarityLoading(false);
+    }
+  };
+
+  const openTypePreview = () => {
+    setSaveState({ loading: false, dropdownVisible: false });
+    setSimilarityPreviewMode('type');
+    setSimilarityLoading(false);
+
+    const currentViewerSectionType = (((state as any).images || []) as Array<any>)
+      .flatMap((image) => (image.sections || []) as Array<any>)
+      .find((section) => section.id === htmlData.id)?.type;
+    const normalizedSourceType = getNormalizedSectionType(currentViewerSectionType);
+
+    const sameTypeSectionIds = (((state as any).images || []) as Array<any>)
+      .flatMap((image) => (image.sections || []) as Array<any>)
+      .filter(
+        (section) =>
+          section.id !== htmlData.id &&
+          currentViewerSectionType !== undefined &&
+          getNormalizedSectionType(section.type) === normalizedSourceType
+      )
+      .map((section) => section.id);
+
+    setSimilarityData({
+      source_section_id: htmlData.id,
+      document_id: '',
+      source_embedding_count: 0,
+      source_image_embedding_count: 0,
+      score_weights: {
+        text: 0,
+        image: 0,
+      },
+      matches: [],
+    });
+    setSelectedSimilaritySectionIds(sameTypeSectionIds);
+    setSimilarityVisible(true);
   };
 
   const evaluateDiff = (prvContent: any, newContent: any) => {
@@ -194,7 +298,7 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
   const handleSaveOptionSelect = async (
     option: string,
     updateUsingHistory: boolean = false,
-    skipFeedback: boolean = true
+    extraPayload: Record<string, unknown> = {}
   ) => {
     setSaveState({ loading: true, dropdownVisible: false });
     const content = editableRef.current?.getContent() ?? '';
@@ -206,6 +310,7 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
         content,
         section_data_instruction: instructions,
         updateType: option,
+        ...extraPayload,
       },
       htmlData.id,
       updateUsingHistory
@@ -229,6 +334,55 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
     //}
   };
 
+  const closeSimilarityModal = () => {
+    if (similarityLoading) {
+      return;
+    }
+    setSimilarityVisible(false);
+    setSimilarityData(null);
+    setSelectedSimilaritySectionIds([]);
+    setSimilarityPreviewMode('document');
+  };
+
+  const confirmDocumentWideSave = async () => {
+    setSimilarityVisible(false);
+    setSimilarityData(null);
+    await handleSaveOptionSelect('selected', false, {
+      selectedSectionIDs: selectedSimilaritySectionIds,
+    });
+    setSelectedSimilaritySectionIds([]);
+  };
+
+  const toggleSimilaritySectionSelection = (sectionId: string, checked: boolean) => {
+    if (sectionId === htmlData.id) {
+      return;
+    }
+
+    setSelectedSimilaritySectionIds((prev) => {
+      const nextSet = new Set(prev);
+      if (checked) {
+        nextSet.add(sectionId);
+      } else {
+        nextSet.delete(sectionId);
+      }
+      return Array.from(nextSet);
+    });
+  };
+
+  const toggleSimilarityPageSelection = (sectionIds: string[], checked: boolean) => {
+    setSelectedSimilaritySectionIds((prev) => {
+      const nextSet = new Set(prev);
+      sectionIds.forEach((sectionId) => {
+        if (checked) {
+          nextSet.add(sectionId);
+        } else {
+          nextSet.delete(sectionId);
+        }
+      });
+      return Array.from(nextSet);
+    });
+  };
+
   const generateVis = async (aboveText: string, tableHtml: string, belowText: string) => {
     setVisLoadData({
       aboveText, tableHtml, belowText
@@ -241,14 +395,28 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
     setEdited(true);
     setHistoryVisible(false);
     setInstructions('');
-    handleSaveOptionSelect("section", true, true);
+    void handleSaveOptionSelect("section", true);
   };
 
   const getSaveOptionsMenu = () => (
-    <Menu onClick={({ key }) => handleSaveOptionSelect(key as string)}>
+    <Menu
+      onClick={({ key }) => {
+        if (key === 'document') {
+          void openDocumentSimilarityPreview();
+          return;
+        }
+
+        if (key === 'type') {
+          openTypePreview();
+          return;
+        }
+
+        void handleSaveOptionSelect(key as string);
+      }}
+    >
       <Menu.Item key="section">Apply just for this section</Menu.Item>
       <Menu.Item key="type">Apply for all {htmlData.type} type within this document</Menu.Item>
-      <Menu.Item key="document">Apply for all sections within this document</Menu.Item>
+      <Menu.Item key="document">Apply for similar sections within this document</Menu.Item>
     </Menu>
   );
 
@@ -261,6 +429,11 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
     const finalIssue = feedbackErrorType === OTHER_ISSUE_VALUE
       ? feedbackCustomIssue.trim()
       : feedbackErrorType.trim();
+
+    if (!sectionDataId) {
+      message.error('Missing section data id');
+      return;
+    }
 
     if (!finalIssue) {
       message.error('Please select an issue type');
@@ -503,7 +676,7 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
                     e.stopPropagation();
 
                     if (e.shiftKey) {
-                      handleSaveOptionSelect('section', false, true);
+                      void handleSaveOptionSelect('section', false);
                       return;
                     }
 
@@ -609,7 +782,7 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <Button
                       className='submitFeedbackBtn'
-                      color="success"
+                      color="green"
                       size="small"
                       variant="filled"
                       loading={feedbackVisibleState === 'submitting'}
@@ -651,6 +824,26 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
         visible={visualizationVisible}
         onClose={closeVisualization}
         visLoadData={visLoadData}
+      />
+
+      <DocumentSimilarityModal
+        open={similarityVisible}
+        loading={similarityLoading}
+        previewMode={similarityPreviewMode}
+        sourceSectionId={htmlData.id}
+        images={(state as any).images || []}
+        similarityData={similarityData}
+        selectedSectionIds={selectedSimilaritySectionIds}
+        onCancel={closeSimilarityModal}
+        onConfirm={confirmDocumentWideSave}
+        onToggleSection={toggleSimilaritySectionSelection}
+        onTogglePage={toggleSimilarityPageSelection}
+        onSectionClick={(sectionId) => {
+          dispatch({
+            type: 'SET_ACTIVE_EDITING_DATA_ID',
+            payload: sectionId,
+          });
+        }}
       />
 
       {htmlData.type === "figure" && (

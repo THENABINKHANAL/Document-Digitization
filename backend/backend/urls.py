@@ -22,9 +22,10 @@ from django.conf.urls.static import static
 from .document_views import DocumentUploadView, DocumentListView, DocumentDetaillView
 from .section_data_views import UpdateSectionDataView
 from .sections_views_lib2 import SectionHistoryView
-from .section_embeddings_views import SectionSemanticSearchView
+from .section_embeddings_views import SectionSemanticSearchView, SectionDocumentSimilarityView
 from .vis_views import VisualizationAPIView
 from .review_views import ReviewView
+from .transcribe_views import TranscribePresignView
 urlpatterns = [
     path("admin/", admin.site.urls),
     path('api/upload-document/', DocumentUploadView.as_view(), name='upload-document'),
@@ -33,8 +34,10 @@ urlpatterns = [
     path('api/document/<str:document_id>/', DocumentDetaillView.as_view(), name='get-document'),
     path('api/update-section-data', UpdateSectionDataView.as_view(), name='update-section-data'),
     path('api/get_answer', SectionSemanticSearchView.as_view(), name='post-semantic-search'),
+    path('api/sections/document-similarity', SectionDocumentSimilarityView.as_view(), name='section-document-similarity'),
     path('api/get_vis', VisualizationAPIView.as_view(), name='post-visualization'),
     path('api/reviews', ReviewView.as_view(), name='save-review'),
+    path('api/transcribe/presign', TranscribePresignView.as_view(), name='transcribe-presign'),
     path(
         'api/sections/history',
         SectionHistoryView.as_view(),

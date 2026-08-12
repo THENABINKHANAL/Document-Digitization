@@ -51,10 +51,9 @@ export const useSectionUpdate = () => {
   const handleUpdate = async (section: any, sectionID: string, updateUsingHistory: boolean = false) => {
     setError(null);
     try {
-      debugger
-      let sectionData = await updateSection(section, sectionID, updateUsingHistory);
+      const sectionData = await updateSection(section, sectionID, updateUsingHistory);
       if (sectionData && sectionData.length > 0) {
-        sectionData.forEach(data => {
+        sectionData.forEach((data) => {
           dispatch({ type: 'SET_SECTION_DATA', payload: data });
         });
       }

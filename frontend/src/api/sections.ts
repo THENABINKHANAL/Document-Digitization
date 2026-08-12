@@ -43,6 +43,40 @@ export interface SectionHistory {
   previous_state?: SectionDataType | null;
 }
 
+export interface SectionSimilarityMatch {
+  section_id: string;
+  image_id: string;
+  page_number: number;
+  section_number: number;
+  type: number;
+  score: number;
+  combined_score: number;
+  text_score?: number | null;
+  image_score?: number | null;
+  content?: string | null;
+  markdown?: string | null;
+  embedding_count: number;
+  image_embedding_count: number;
+  bbox: {
+    top: number;
+    left: number;
+    width: number;
+    height: number;
+  };
+}
+
+export interface DocumentSimilarityResponse {
+  source_section_id: string;
+  document_id: string;
+  source_embedding_count: number;
+  source_image_embedding_count: number;
+  score_weights: {
+    text: number;
+    image: number;
+  };
+  matches: SectionSimilarityMatch[];
+}
+
 
 export const fetchSections = async (
   
@@ -52,7 +86,7 @@ export const fetchSections = async (
 
 export const updateSection = async (
   sectionUploadData: any, sectionID: string, updateUsingHistory: boolean = false
-): Promise<SectionDataType> => {
+): Promise<SectionDataType[]> => {
 
   const response = await fetch(
     `${API_BASE_URL}/update-section-data?sectionID=${sectionID}&updateUsingHistory=${updateUsingHistory}`,
@@ -68,7 +102,7 @@ export const updateSection = async (
   }
 
   const dto = await response.json();
-  return dto.map(item => ({
+  return dto.map((item: any) => ({
     ...item,
     date_modified: item.date_modified
       ? new Date(item.date_modified).toISOString()
@@ -175,4 +209,25 @@ export const fetchSectionHistory = async (
   }
 
   return historyDtos.map(parseHistory);
+};
+
+export const fetchDocumentSimilarity = async (
+  sectionID: string,
+  limit?: number
+): Promise<DocumentSimilarityResponse> => {
+  const response = await fetch(`${API_BASE_URL}/sections/document-similarity`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      section_id: sectionID,
+      include_self: false,
+      limit,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to load similarity: ${response.status}`);
+  }
+
+  return response.json();
 };

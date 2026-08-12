@@ -104,3 +104,7 @@ frontend/**/.env.*
 *.pub
 
 backend/remote_pdf_*/
+backend/.vendor*
+*.cmd
+
+files/

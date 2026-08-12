@@ -15,7 +15,7 @@ import math
 from pdf2image import convert_from_path
 from PIL import Image as PilImage
 from django.conf import settings
-from .models import DocumentModel, ImageModel, Section, SectionData, SectionEmbedding
+from .models import DocumentModel, ImageModel, Section, SectionData, SectionEmbedding, SectionImageEmbedding
 import threading
 from .images_views import process_images
 
@@ -35,6 +35,8 @@ def create_document_from_local_pdf(source_pdf_path):
         size_in_kb=math.ceil(os.path.getsize(source_pdf_path) / 1024),
         extension=extension,
         file_status=1,
+        upload_instruction="",
+        original_pdf_process_instruction="",
     )
     document.save()
 
@@ -50,6 +52,12 @@ def create_document_from_local_pdf(source_pdf_path):
 
 def process_pdf(file_path, document_id=None, dpi=300, processing_context=None):
     processing_context = processing_context or {}
+    if document_id and "upload_instruction" not in processing_context:
+        try:
+            document = DocumentModel.objects.get(id=document_id)
+            processing_context["upload_instruction"] = document.upload_instruction or ""
+        except DocumentModel.DoesNotExist:
+            processing_context["upload_instruction"] = ""
     poppler_path = os.path.join(settings.BASE_DIR, 'poppler-23.11.0', 'Library', 'bin')
     pages = convert_from_path(file_path, dpi=dpi, poppler_path=poppler_path)
     if not pages:
@@ -132,6 +140,7 @@ class DocumentUploadView(APIView):
 
     def post(self, request, format=None):
         uploaded_file = request.FILES.get('file')
+        upload_instruction = (request.data.get('upload_instruction') or '').strip()
         if not uploaded_file:
             return Response({"error": "No file provided."}, status=status.HTTP_400_BAD_REQUEST)
         
@@ -151,6 +160,8 @@ class DocumentUploadView(APIView):
             'size_in_kb': math.ceil(uploaded_file.size / 1024),
             'extension': extension,
             'file_status': 1,
+            'upload_instruction': upload_instruction,
+            'original_pdf_process_instruction': upload_instruction,
         }
 
         serializer = DocumentSerializer(data=data)
@@ -171,7 +182,11 @@ class DocumentUploadView(APIView):
                 for chunk in uploaded_file.chunks():
                     destination.write(chunk)
 
-            thread = threading.Thread(target=process_pdf, args=(file_path, instance.id))
+            thread = threading.Thread(
+                target=process_pdf,
+                args=(file_path, instance.id),
+                kwargs={"processing_context": {"upload_instruction": upload_instruction}},
+            )
             thread.daemon = True  # Optional: ensures the thread won't prevent the process from exiting.
             thread.start()
 
@@ -233,6 +248,7 @@ class DocumentDetaillView(APIView):
         section_ids = Section.objects(image__in=image_ids).distinct("id")
         if section_ids:
             SectionEmbedding.objects(section__in=section_ids).delete()
+            SectionImageEmbedding.objects(section__in=section_ids).delete()
 
         # 4. Delete document (DB). Cascade rules delete child docs.
         try:
@@ -256,6 +272,8 @@ class DocumentDetaillView(APIView):
             "extension": document.extension,
             "date_uploaded": document.date_uploaded.isoformat() if document.date_uploaded else None,
             "file_status": document.file_status,
+            "upload_instruction": document.upload_instruction or "",
+            "original_pdf_process_instruction": document.original_pdf_process_instruction or "",
             "images": []
         }
         
