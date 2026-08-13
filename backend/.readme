@@ -1,87 +1,51 @@
-# Django Server Setup
+# Local Django backend
 
-Follow these steps to create the conda environment, update the MongoDB connection in `settings.py`, and run the Django server.
+All generated runtime files stay inside this `backend` directory:
 
-## Create Conda Environment
+- `conda/`: Miniforge and the Python environment
+- `.conda/`: package/download caches
+- `database/bin/`: local MongoDB executables
+- `database/data/`: MongoDB data
+- `database/db.sqlite3`: Django's SQLite database
+- `database/log/` and `database/run/`: MongoDB runtime files
 
-Create the environment from the provided `environment.yml` file:
-
-```bash
-conda env create -f environment.yml
-```
-
-## Activate Environment
-
-After the environment is created, activate it using the environment name listed in `environment.yml`:
+## Linux and macOS
 
 ```bash
-conda activate <environment_name>
+./setup_local.sh
+./start_local.sh
 ```
 
-If you created the environment inside the current project folder using `-p`, activate it with:
+The setup is idempotent. Configuration defaults are documented in `.env.example`.
+Copy it to `.env` only when `.env` does not already exist, and keep secrets out of Git.
+The server defaults to http://127.0.0.1:8000.
+
+To activate the environment manually:
 
 ```bash
-conda activate ./<environment_folder>
+conda activate ./conda
 ```
 
-## Update MongoDB Connection in `settings.py`
+No activation is required by the included scripts.
 
-Open the Django `settings.py` file and find the database section:
+## Optional GPU layout processing
 
-```python
-# Database
+The original CPU behavior remains the default. To run only Detectron2 layout
+inference on the EC2 GPU worker, set this in `.env`:
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
-}
-
-from mongoengine import connect
-connect('digital_forestry_document_digitizer', host='mongodb://localhost:59674/?directConnection=true')
+```env
+ML_PROCESSING_BACKEND=remote
 ```
 
-The Django SQLite configuration can remain unchanged unless you specifically want to use a different Django database.
+For each document-processing job the backend starts the configured instance,
+resolves its current private IP, creates a temporary EC2 Instance Connect key,
+uploads page images, retrieves JSON detections, and requests instance shutdown.
+Rasterization, OCR, cropping, MongoDB writes, and later processing remain local.
 
-To update the MongoDB connection, change the MongoDB host URL in this line:
+`ML_REMOTE_FALLBACK_LOCAL=true` preserves service availability by falling back
+to the original CPU implementation when AWS or SSH is unavailable. Set it to
+`false` if a remote failure should fail the document instead.
 
-```python
-connect('digital_forestry_document_digitizer', host='mongodb://localhost:59674/?directConnection=true')
-```
-
-For example, if MongoDB is running on a different host or port, update it like this:
-
-```python
-connect('digital_forestry_document_digitizer', host='mongodb://<host>:<port>/?directConnection=true')
-```
-
-Example for local MongoDB running on port `27017`:
-
-```python
-connect('digital_forestry_document_digitizer', host='mongodb://localhost:27017/?directConnection=true')
-```
-
-Make sure MongoDB is running before starting the Django server.
-
-## Run Database Migrations
-
-Run Django migrations for the SQLite database:
-
-```bash
-python manage.py migrate
-```
-
-## Run the Django Server
-
-Start the Django development server:
-
-```bash
-python manage.py runserver
-```
-
-The server will usually run at:
-
-```text
-http://127.0.0.1:8000/
-```
+The IAM role needs `DescribeInstances`, `StartInstances`, `StopInstances`, and
+`ec2-instance-connect:SendSSHPublicKey`. Private TCP 22 must be allowed from the
+web server security group to the worker security group.

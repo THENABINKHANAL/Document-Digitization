@@ -58,7 +58,7 @@ def process_pdf(file_path, document_id=None, dpi=300, processing_context=None):
             processing_context["upload_instruction"] = document.upload_instruction or ""
         except DocumentModel.DoesNotExist:
             processing_context["upload_instruction"] = ""
-    poppler_path = os.path.join(settings.BASE_DIR, 'poppler-23.11.0', 'Library', 'bin')
+    poppler_path = settings.POPPLER_PATH
     pages = convert_from_path(file_path, dpi=dpi, poppler_path=poppler_path)
     if not pages:
         print("No pages found in the PDF!")

@@ -11,7 +11,7 @@ const Main: React.FC = () => {
     <div style={MainStyle} className="mainSplitPaneHost">
       <SplitPane
         split="vertical"
-        defaultSize="50%"
+        defaultSize={50}
         className="mainSplitPane"
         paneStyle={{ minHeight: 0, display: 'flex' }}
         pane1Style={{ minHeight: 0, display: 'flex' }}

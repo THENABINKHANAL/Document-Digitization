@@ -142,7 +142,7 @@ const VisualizationModal: React.FC<VisualizationModalProps> = ({
             ref={rightPanelRef}
           >
             {selectedItem ? (
-              <div dangerouslySetInnerHTML={{ __html: selectedItem }} />
+              <div dangerouslySetInnerHTML={{ __html: selectedItem.content }} />
             ) : (
               <Text type="secondary">Select an entry to preview its content.</Text>
             )}

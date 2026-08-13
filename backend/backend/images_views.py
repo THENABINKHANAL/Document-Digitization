@@ -1,4 +1,5 @@
 import os
+import shutil
 import cv2
 import numpy as np
 import pytesseract
@@ -125,7 +126,9 @@ def process_images(document_id=None, processing_context=None):
         document_id (int): The ID of the document whose images need processing.
     """
     processing_context = processing_context or {}
-    tesseract_path = os.path.join(settings.BASE_DIR, 'tesseract-ocr-5.3.0', 'tesseract.exe')
+    tesseract_path = settings.TESSERACT_CMD or shutil.which("tesseract")
+    if not tesseract_path:
+        raise RuntimeError("Tesseract executable not found. Set TESSERACT_CMD in .env.")
     pytesseract.pytesseract.tesseract_cmd = tesseract_path
 
     export_html_path = processing_context.get("export_html_path")

@@ -793,7 +793,7 @@ const Home: React.FC = () => {
                 </Button>
                 <Button
                   icon={<StopOutlined />}
-                  onClick={stopDictation}
+                  onClick={() => void stopDictation()}
                   disabled={
                     dictationState !== 'recording' &&
                     dictationState !== 'connecting' &&

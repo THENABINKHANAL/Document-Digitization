@@ -1,25 +1,33 @@
-# React Project Setup
+# Local frontend
 
-Follow these steps to install dependencies, run the development server, and build the project for production.
+The frontend uses a project-local Node.js runtime in `frontend/conda`, so it
+runs with the same major Node version regardless of the host system.
 
-## Install Dependencies
-
-```bash
-npm install
-```
-
-## Start Development Server
+## Install and build
 
 ```bash
-npm run dev
+cd frontend
+./setup_local.sh
 ```
 
-This will start the local development server. After running the command, open the local URL shown in the terminal.
+This installs Node 22 locally, installs the exact `package-lock.json`
+dependencies with `npm ci`, and verifies a production build.
 
-## Build for Production
+## Start development server
 
 ```bash
-npm run build
+cd frontend
+./start_local.sh
 ```
 
-This will create an optimized production build of the project.
+The default URL is http://127.0.0.1:5173. The default backend is
+http://localhost:8000. Copy `.env.example` to `.env.local` and edit it for
+another host. Existing `.env.local` files are never overwritten.
+
+## Production build
+
+```bash
+PATH="$PWD/conda/bin:$PATH" npm run build
+```
+
+Output is written to `dist/`.

@@ -23,10 +23,10 @@ load_dotenv(BASE_DIR / ".env")
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-)tgfxp69*4g7%-ow6k2eg8j6$)thax5f0)nz3$)8c*!ru!oq$&"
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "django-insecure-local-development-only-change-me")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv("DJANGO_DEBUG", "true").lower() in {"1", "true", "yes", "on"}
 
 
 
@@ -99,15 +99,22 @@ LOGGING = {
 
 # Database
 
+django_db_path = Path(os.getenv("DJANGO_DB_PATH", "database/db.sqlite3"))
+if not django_db_path.is_absolute():
+    django_db_path = BASE_DIR / django_db_path
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': django_db_path,
     }
 }
 
 from mongoengine import connect
-connect('digital_forestry_document_digitizer', host='mongodb://localhost:56854/?directConnection=true')
+connect(
+    db=os.getenv("MONGODB_DATABASE", "digital_forestry_document_digitizer"),
+    host=os.getenv("MONGODB_URI", "mongodb://127.0.0.1:27017/?directConnection=true"),
+)
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
@@ -128,12 +135,12 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
+    origin.strip()
+    for origin in os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:5173").split(",")
+    if origin.strip()
 ]
 
-CORS_ORIGIN_WHITELIST = [
-    "http://localhost:5173",
-]
+CORS_ORIGIN_WHITELIST = CORS_ALLOWED_ORIGINS
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.1/topics/i18n/
@@ -151,7 +158,11 @@ import os
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
-ALLOWED_HOSTS = ['localhost', '10.165.46.13']
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    if host.strip()
+]
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
@@ -162,3 +173,31 @@ STATIC_URL = "static/"
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# ML processing remains local unless explicitly changed to "remote".
+ML_PROCESSING_BACKEND = os.getenv("ML_PROCESSING_BACKEND", "local").lower()
+ML_REMOTE_FALLBACK_LOCAL = os.getenv("ML_REMOTE_FALLBACK_LOCAL", "true").lower() in {"1", "true", "yes", "on"}
+ML_INSTANCE_ID = os.getenv("ML_INSTANCE_ID", "i-03f8ea9694ef6b3ef")
+ML_AWS_REGION = os.getenv("ML_AWS_REGION", "us-east-2")
+ML_REMOTE_USER = os.getenv("ML_REMOTE_USER", "ubuntu")
+ML_REMOTE_PROJECT_DIR = os.getenv("ML_REMOTE_PROJECT_DIR", "/home/ubuntu/digitization_server")
+ML_STOP_INSTANCE_AFTER_JOB = os.getenv("ML_STOP_INSTANCE_AFTER_JOB", "true").lower() in {"1", "true", "yes", "on"}
+ML_STOP_PREEXISTING_INSTANCE = os.getenv("ML_STOP_PREEXISTING_INSTANCE", "false").lower() in {"1", "true", "yes", "on"}
+ML_START_TIMEOUT_SECONDS = int(os.getenv("ML_START_TIMEOUT_SECONDS", "300"))
+ML_COMMAND_TIMEOUT_SECONDS = int(os.getenv("ML_COMMAND_TIMEOUT_SECONDS", "1800"))
+ML_POLL_INTERVAL_SECONDS = int(os.getenv("ML_POLL_INTERVAL_SECONDS", "5"))
+ML_SSH_CONNECT_ATTEMPTS = int(os.getenv("ML_SSH_CONNECT_ATTEMPTS", "12"))
+ML_AWS_CLI = os.getenv("ML_AWS_CLI", "aws")
+ML_SSH_CLI = os.getenv("ML_SSH_CLI", "ssh")
+ML_SCP_CLI = os.getenv("ML_SCP_CLI", "scp")
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")
+    if origin.strip()
+]
+
+# Optional executable overrides. Empty values use programs from PATH.
+POPPLER_PATH = os.getenv("POPPLER_PATH") or None
+TESSERACT_CMD = os.getenv("TESSERACT_CMD") or None

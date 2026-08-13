@@ -39,6 +39,13 @@ env/
 backend/.venv/
 backend/venv/
 backend/env/
+backend/conda/
+backend/.conda/
+backend/.condarc
+backend/database/bin/
+backend/database/data/
+backend/database/log/
+backend/database/run/
 backend/backend/dataset_llm_train/
 backend/backend/dataset_success_changed/
 backend/backend/build/
@@ -62,6 +69,7 @@ backend/Chuck Manyard Files/
 # Django / Python secrets & env
 backend/.env
 backend/.env.*
+!backend/.env.example
 backend/**/.env
 backend/**/.env.*
 
@@ -108,3 +116,9 @@ backend/.vendor*
 *.cmd
 
 files/
+# Keep the portable backend configuration template tracked.
+!backend/.env.example
+
+!frontend/.env.example
+frontend/conda/
+frontend/.conda/

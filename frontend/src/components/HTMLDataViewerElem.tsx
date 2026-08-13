@@ -18,7 +18,7 @@ import {
 } from '../api/sections';
 import DocumentSimilarityModal from './DocumentSimilarityModal';
 
-import "./HTMLDataviewerElem.css";
+import "./HTMLDataViewerElem.css";
 import VisualizationModal from './VisualizationModal';
 
 const { TextArea } = Input;

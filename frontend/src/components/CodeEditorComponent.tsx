@@ -20,7 +20,7 @@ const CodeEditor: React.FC<CodeEditorComponentProps> = ({ value, language = "xml
         options={{
           minimap: { enabled: false },
           automaticLayout: true,
-          readonly: readonly
+          readOnly: readonly
         }}
       />
     );

@@ -7,6 +7,7 @@ from PIL import Image as PilImage
 from django.conf import settings
 from .models import ImageModel, Section, DocumentModel
 from .section_data_views import process_section_data
+from .remote_ml import RemoteLayoutModel
 from typing import List, Tuple
 
 
@@ -504,13 +505,21 @@ def process_sections(document_id=None, processing_context=None):
     label_map={0: "Text", 1: "Title", 2: "List", 3: "Table", 4: "Figure"}
     reverse_label_map = {value: key for key, value in label_map.items()}
 
-    lpModel = lp.Detectron2LayoutModel(
-        config_path,
-        model_path=weights_path,
-        label_map={0: "Text", 1: "Title", 2: "List", 3: "Table", 4: "Figure"},
-        extra_config=["MODEL.ROI_HEADS.SCORE_THRESH_TEST", score_threshold],
-        device="cpu"
-    )
+    def create_local_model():
+        return lp.Detectron2LayoutModel(
+            config_path,
+            model_path=weights_path,
+            label_map=label_map,
+            extra_config=["MODEL.ROI_HEADS.SCORE_THRESH_TEST", score_threshold],
+            device="cpu",
+        )
+
+    if settings.ML_PROCESSING_BACKEND == "remote":
+        lpModel = RemoteLayoutModel(create_local_model)
+    elif settings.ML_PROCESSING_BACKEND == "local":
+        lpModel = create_local_model()
+    else:
+        raise ValueError("ML_PROCESSING_BACKEND must be local or remote")
 
 
     cur_section_number = 0
@@ -546,7 +555,10 @@ def process_sections(document_id=None, processing_context=None):
 
 
         # Detect layout objects.
-        layout = lpModel.detect(img_cv2)
+        if isinstance(lpModel, RemoteLayoutModel):
+            layout = lpModel.detect(image_path, img_cv2)
+        else:
+            layout = lpModel.detect(img_cv2)
 
 
         #print("------------------")
@@ -624,6 +636,9 @@ def process_sections(document_id=None, processing_context=None):
             # Save the cropped section image to disk.
             section_img.save(section_path, "PNG")
             print(f"Saved section image {section_filename} to {section_path}")
+
+    if isinstance(lpModel, RemoteLayoutModel):
+        lpModel.close()
 
     if export_html_path and export_only:
         processing_context["sections_to_process"] = export_sections
