@@ -88,6 +88,7 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
   const [similarityData, setSimilarityData] = useState<DocumentSimilarityResponse | null>(null);
   const [selectedSimilaritySectionIds, setSelectedSimilaritySectionIds] = useState<string[]>([]);
   const [similarityPreviewMode, setSimilarityPreviewMode] = useState<'document' | 'type'>('document');
+  const [similarityThreshold, setSimilarityThreshold] = useState(0.78);
   const DEFAULT_PAGE_SELECTION_THRESHOLD = 0.78;
 
   const [instructions, setInstructions] = useState<string>('');
@@ -150,9 +151,23 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
     setSaveState({ loading: true, dropdownVisible: true });
   };
 
+  const getSimilaritySelectionForThreshold = (
+    result: DocumentSimilarityResponse,
+    threshold: number
+  ) =>
+    result.matches
+      .filter(
+        (match) =>
+          match.section_id !== htmlData.id &&
+          typeof match.combined_score === 'number' &&
+          match.combined_score > threshold
+      )
+      .map((match) => match.section_id);
+
   const openDocumentSimilarityPreview = async () => {
     setSaveState({ loading: false, dropdownVisible: false });
     setSimilarityPreviewMode('document');
+    setSimilarityThreshold(DEFAULT_PAGE_SELECTION_THRESHOLD);
     setSelectedSimilaritySectionIds([]);
     setSimilarityVisible(true);
     setSimilarityLoading(true);
@@ -160,34 +175,9 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
     try {
       const result = await fetchDocumentSimilarity(htmlData.id);
       setSimilarityData(result);
-
-      const matchScoreMap = new Map<string, number>();
-      result.matches.forEach((match) => {
-        if (typeof match.score === 'number') {
-          matchScoreMap.set(match.section_id, match.score);
-        }
-      });
-
-      const defaultSelectedSectionIds = (((state as any).images || []) as Array<any>)
-        .flatMap((image) => {
-          const sections = (image.sections || []) as Array<any>;
-          const selectableSections = sections.filter((section) => section.id !== htmlData.id);
-          const pageTopScore = selectableSections.reduce<number | null>((maxScore, section) => {
-            const score = matchScoreMap.get(section.id);
-            if (typeof score !== 'number') {
-              return maxScore;
-            }
-            return maxScore === null ? score : Math.max(maxScore, score);
-          }, null);
-
-          if (pageTopScore === null || pageTopScore < DEFAULT_PAGE_SELECTION_THRESHOLD) {
-            return [];
-          }
-
-          return selectableSections.map((section) => section.id);
-        });
-
-      setSelectedSimilaritySectionIds(defaultSelectedSectionIds);
+      setSelectedSimilaritySectionIds(
+        getSimilaritySelectionForThreshold(result, DEFAULT_PAGE_SELECTION_THRESHOLD)
+      );
     } catch (error: any) {
       setSimilarityVisible(false);
       message.error(error?.message || 'Failed to load document similarity preview');
@@ -342,6 +332,7 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
     setSimilarityData(null);
     setSelectedSimilaritySectionIds([]);
     setSimilarityPreviewMode('document');
+    setSimilarityThreshold(DEFAULT_PAGE_SELECTION_THRESHOLD);
   };
 
   const confirmDocumentWideSave = async () => {
@@ -381,6 +372,17 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
       });
       return Array.from(nextSet);
     });
+  };
+
+  const updateSimilarityThresholdSelection = (threshold: number) => {
+    setSimilarityThreshold(threshold);
+    if (!similarityData || similarityPreviewMode !== 'document') {
+      return;
+    }
+
+    setSelectedSimilaritySectionIds(
+      getSimilaritySelectionForThreshold(similarityData, threshold)
+    );
   };
 
   const generateVis = async (aboveText: string, tableHtml: string, belowText: string) => {
@@ -833,11 +835,13 @@ const HTMLDataViewerElem: React.FC<HTMLDataViewerElemProps> = ({
         sourceSectionId={htmlData.id}
         images={(state as any).images || []}
         similarityData={similarityData}
+        similarityThreshold={similarityThreshold}
         selectedSectionIds={selectedSimilaritySectionIds}
         onCancel={closeSimilarityModal}
         onConfirm={confirmDocumentWideSave}
         onToggleSection={toggleSimilaritySectionSelection}
         onTogglePage={toggleSimilarityPageSelection}
+        onThresholdChange={updateSimilarityThresholdSelection}
         onSectionClick={(sectionId) => {
           dispatch({
             type: 'SET_ACTIVE_EDITING_DATA_ID',

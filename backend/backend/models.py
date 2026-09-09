@@ -123,7 +123,7 @@ class SectionData(Document):
     date_modified = DateTimeField(required=True)
     content = StringField(required=False)
     status = IntField(default=0)
-    is_generated = BooleanField(default=False)
+    is_change_from_user = BooleanField(default=False)
     section_data_instruction = StringField()
     denseDataType = StringField()
     is_inDirectUpdate = BooleanField(default=False, required=False)
@@ -289,7 +289,7 @@ def generate_embeddings(section, delete_previous=False):
 
     sd = SectionData.objects(
         section=section,
-        is_generated=False,
+        is_change_from_user=False,
         data_type=1
     ).order_by('-date_modified').first()
 

@@ -1011,7 +1011,7 @@ def store_section_outputs(section_info, generated_markdown, generated_html, dens
         data_type=1,
         date_modified=datetime.datetime.utcnow(),
         content=generated_markdown,
-        is_generated=False,
+        is_change_from_user=False,
         denseDataType=denseDataType,
         section_data_instruction="",
     ).save()
@@ -1021,7 +1021,7 @@ def store_section_outputs(section_info, generated_markdown, generated_html, dens
         data_type=2,
         date_modified=datetime.datetime.utcnow(),
         content=generated_html,
-        is_generated=False,
+        is_change_from_user=False,
         section_data_instruction="",
         denseDataType=denseDataType,
     ).save()
@@ -1342,7 +1342,7 @@ def process_section_data(document_id=None, processing_context=None):
                 data_type=1,
                 date_modified=datetime.datetime.utcnow(),
                 content=generated_markdown,
-                is_generated=False,
+                is_change_from_user=False,
                 denseDataType=denseDataType,
                 section_data_instruction=""
             ).save()
@@ -1353,7 +1353,7 @@ def process_section_data(document_id=None, processing_context=None):
                 data_type=2,
                 date_modified=datetime.datetime.utcnow(),
                 content=generated_html,
-                is_generated=False,
+                is_change_from_user=False,
                 section_data_instruction="",
                 denseDataType=denseDataType,
             ).save()
@@ -1420,7 +1420,103 @@ def get_base64_image_from_section(section):
         raise Exception(f"File not found: {file_path}")
 
 
-def generate_updated_section_data(data_type, base64_image, user_text, generaed_text, instruction=""):
+def _section_history_entry_message(section_data):
+    """Convert a stored SectionData revision into model conversation history."""
+    is_user_change = bool(section_data.is_change_from_user)
+    change_origin = "user change" if is_user_change else "system-generated result"
+    details = [
+        "Previous section history entry.",
+        f"Origin: {change_origin}.",
+        f"Section data ID: {section_data.id}.",
+    ]
+
+    if section_data.date_modified:
+        details.append(f"Saved at: {section_data.date_modified.isoformat()}.")
+
+    if section_data.section_data_instruction:
+        details.append(f"Instruction: {section_data.section_data_instruction}")
+
+    if section_data.is_inDirectUpdate:
+        details.append("This was an indirect update propagated from another section.")
+        try:
+            source_data = section_data.is_inDirectUpdate_SectionData
+        except Exception:
+            source_data = None
+
+        if source_data is None:
+            # Keep usable history even if an old reference points to deleted data.
+            details.append("The indirect update source is no longer available.")
+        else:
+            details.append(f"Indirect update source section data ID: {source_data.id}.")
+            try:
+                details.append(f"Indirect update source section ID: {source_data.section.id}.")
+            except Exception:
+                details.append("The indirect update source section is no longer available.")
+            details.extend(
+                [
+                    "Indirect update source data:",
+                    source_data.content or "",
+                ]
+            )
+            if source_data.section_data_instruction:
+                details.append(
+                    "Indirect update source instruction: "
+                    f"{source_data.section_data_instruction}"
+                )
+
+    details.extend(["Section data at this point:", section_data.content or ""])
+    return {
+        "role": "user" if is_user_change else "assistant",
+        "content": [{"type": "text", "text": "\n".join(details)}],
+    }
+
+
+def build_section_history_messages(section, data_type, exclude_section_data_ids=None):
+    """Return a section's revisions in chronological chat-message order."""
+    excluded_ids = {str(item) for item in (exclude_section_data_ids or [])}
+    history = SectionData.objects(section=section, data_type=data_type).order_by(
+        "date_modified", "id"
+    )
+    return [
+        _section_history_entry_message(section_data)
+        for section_data in history
+        if str(section_data.id) not in excluded_ids
+    ]
+
+
+def _history_messages_with_current_image(history_messages, base64_image):
+    """Prepend the current section image when prior revision context exists."""
+    if not history_messages:
+        return []
+
+    return [
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "Current section image for the following section history.",
+                },
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/png;base64,{base64_image}",
+                    },
+                },
+            ],
+        },
+        *history_messages,
+    ]
+
+
+def generate_updated_section_data(
+    data_type,
+    base64_image,
+    user_text,
+    generaed_text,
+    instruction="",
+    section_history_messages=None,
+):
     messages = [
         {
         "role": "system",
@@ -1431,6 +1527,10 @@ def generate_updated_section_data(data_type, base64_image, user_text, generaed_t
             },
         ],
         },
+        *_history_messages_with_current_image(
+            section_history_messages,
+            base64_image,
+        ),
         {
         "role": "user",
         "content": [
@@ -1481,8 +1581,17 @@ def generate_updated_section_data(data_type, base64_image, user_text, generaed_t
 
 
 
-def generate_updated_section_data_two_step(data_type, img_1, init_text_1, user_text_1, instruction, result_1,
-                                           img_2, init_text_2):
+def generate_updated_section_data_two_step(
+    data_type,
+    img_1,
+    init_text_1,
+    user_text_1,
+    instruction,
+    result_1,
+    img_2,
+    init_text_2,
+    section_history_messages=None,
+):
     messages = [
         {
         "role": "system",
@@ -1493,6 +1602,10 @@ def generate_updated_section_data_two_step(data_type, img_1, init_text_1, user_t
             },
         ],
         },
+        *_history_messages_with_current_image(
+            section_history_messages,
+            img_2,
+        ),
         {
         "role": "user",
         "content": [
@@ -1615,7 +1728,7 @@ class UpdateSectionDataView(APIView):
             SectionData.objects.filter(
                 section=section_object,
                 data_type=data_type_num,
-                is_generated=False,
+                is_change_from_user=False,
             )
             .order_by("-date_modified")
             .first()
@@ -1633,7 +1746,7 @@ class UpdateSectionDataView(APIView):
                 data_type=gen_section_data_object.data_type,
                 date_modified=datetime.datetime.utcnow(),
                 content=content,
-                is_generated=False,
+                is_change_from_user=False,
                 section_data_instruction="",
             )
             updated_history_sd.save()
@@ -1644,6 +1757,7 @@ class UpdateSectionDataView(APIView):
                 "content": updated_history_sd.content,
                 "data_type": updated_history_sd.data_type,
                 "date_modified": updated_history_sd.date_modified.isoformat(),
+                "is_change_from_user": updated_history_sd.is_change_from_user,
             }]
             return Response(response_data, status=status.HTTP_200_OK)
 
@@ -1653,10 +1767,16 @@ class UpdateSectionDataView(APIView):
             data_type=gen_section_data_object.data_type,
             date_modified=datetime.datetime.utcnow(),
             content=content,
-            is_generated=True,
+            is_change_from_user=True,
             section_data_instruction=section_data_instruction,
         )
         user_written_section_data_object.save()
+
+        section_history_messages = build_section_history_messages(
+            section_object,
+            gen_section_data_object.data_type,
+            exclude_section_data_ids=[user_written_section_data_object.id],
+        )
 
         # Generate corrected version for the directly edited section
         new_generated_section_data_object = SectionData(
@@ -1669,8 +1789,9 @@ class UpdateSectionDataView(APIView):
                 content,
                 gen_section_data_object.content,
                 section_data_instruction,
+                section_history_messages,
             ),
-            is_generated=False,
+            is_change_from_user=False,
             section_data_instruction=section_data_instruction,
         )
         new_generated_section_data_object.save()
@@ -1688,6 +1809,7 @@ class UpdateSectionDataView(APIView):
             img_2,
             init_text_2,
             user_written_sd_obj,
+            section_history_messages,
         ):
             """
             Worker function.
@@ -1695,7 +1817,7 @@ class UpdateSectionDataView(APIView):
             """
             try:
                 updated_content = generate_updated_section_data_two_step(
-                    sec_data_type_num,
+                    data_type,
                     img_1,
                     init_text_1,
                     user_text_1,
@@ -1703,6 +1825,7 @@ class UpdateSectionDataView(APIView):
                     result_1,
                     img_2,
                     init_text_2,
+                    section_history_messages,
                 )
 
                 prev_sd = SectionData(
@@ -1710,7 +1833,7 @@ class UpdateSectionDataView(APIView):
                     data_type=sec_data_type_num,
                     date_modified=datetime.datetime.utcnow(),
                     content=init_text_2,
-                    is_generated=True,
+                    is_change_from_user=True,
                     section_data_instruction=instruction,
                     is_inDirectUpdate=True,
                     is_inDirectUpdate_SectionData=user_written_sd_obj,
@@ -1722,7 +1845,7 @@ class UpdateSectionDataView(APIView):
                     data_type=sec_data_type_num,
                     date_modified=datetime.datetime.utcnow(),
                     content=updated_content,
-                    is_generated=False,
+                    is_change_from_user=False,
                     section_data_instruction="",
                 )
                 new_sd.save()
@@ -1733,6 +1856,7 @@ class UpdateSectionDataView(APIView):
                     "content": new_sd.content,
                     "data_type": new_sd.data_type,
                     "date_modified": new_sd.date_modified.isoformat(),
+                    "is_change_from_user": new_sd.is_change_from_user,
                 }
 
             except Exception as e:
@@ -1778,7 +1902,7 @@ class UpdateSectionDataView(APIView):
                     SectionData.objects(
                         section=sec,
                         data_type=gen_section_data_object.data_type,
-                        is_generated=False,
+                        is_change_from_user=False,
                     )
                     .order_by("-date_modified")
                     .first()
@@ -1803,6 +1927,11 @@ class UpdateSectionDataView(APIView):
                         img2,
                         prev_data.content,
                         user_written_section_data_object,
+                        build_section_history_messages(
+                            sec,
+                            gen_section_data_object.data_type,
+                            exclude_section_data_ids=[prev_data.id],
+                        ),
                     )
                 )
 
@@ -1820,6 +1949,7 @@ class UpdateSectionDataView(APIView):
                         img_2,
                         init_text_2,
                         user_written_sd_obj,
+                        section_history_messages,
                     )
                     for (
                         sec,
@@ -1832,6 +1962,7 @@ class UpdateSectionDataView(APIView):
                         img_2,
                         init_text_2,
                         user_written_sd_obj,
+                        section_history_messages,
                     ) in work_items
                 ]
 
@@ -1851,6 +1982,7 @@ class UpdateSectionDataView(APIView):
                 "content": new_generated_section_data_object.content,
                 "data_type": new_generated_section_data_object.data_type,
                 "date_modified": new_generated_section_data_object.date_modified.isoformat(),
+                "is_change_from_user": new_generated_section_data_object.is_change_from_user,
             }
         )
 

@@ -44,10 +44,10 @@ def _infer_review_metadata(section_data):
       3 = PromptAndExample (indirect propagated update)
     """
 
-    # "Use history" path creates a final (non-generated) record immediately after another final record.
+    # "Use history" creates a system-generated record after another final record.
     last_saved_data = SectionData.objects(
                     section=section_data.section,
-                    is_generated=False,
+                    is_change_from_user=False,
                     data_type=section_data.data_type,
                     date_modified__lte=section_data.date_modified,
                     id__ne=section_data.id
@@ -55,7 +55,7 @@ def _infer_review_metadata(section_data):
 
 
     indirect_updates_qs = SectionData.objects(
-        is_generated=False,
+        is_change_from_user=False,
         is_inDirectUpdate=True,
         is_inDirectUpdate_SectionData=section_data
     )

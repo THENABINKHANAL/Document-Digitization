@@ -39,6 +39,7 @@ env/
 backend/.venv/
 backend/venv/
 backend/env/
+backend/django_env/
 backend/conda/
 backend/.conda/
 backend/.condarc
@@ -122,3 +123,5 @@ files/
 !frontend/.env.example
 frontend/conda/
 frontend/.conda/
+
+inference/*

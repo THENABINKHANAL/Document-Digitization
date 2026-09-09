@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Button, Checkbox, Empty, Modal, Spin } from 'antd';
+import { Button, Checkbox, Empty, Modal, Slider, Spin } from 'antd';
 import { IMAGE_BASE_URL } from '../config';
 import { DocumentSimilarityResponse, SectionSimilarityMatch } from '../api/sections';
 import './DocumentSimilarityModal.css';
@@ -27,11 +27,13 @@ interface DocumentSimilarityModalProps {
   sourceSectionId: string;
   images: ViewerImage[];
   similarityData: DocumentSimilarityResponse | null;
+  similarityThreshold: number;
   selectedSectionIds: string[];
   onCancel: () => void;
   onConfirm: () => void;
   onToggleSection: (sectionId: string, checked: boolean) => void;
   onTogglePage: (sectionIds: string[], checked: boolean) => void;
+  onThresholdChange: (threshold: number) => void;
   onSectionClick?: (sectionId: string) => void;
 }
 
@@ -63,11 +65,13 @@ const DocumentSimilarityModal: React.FC<DocumentSimilarityModalProps> = ({
   sourceSectionId,
   images,
   similarityData,
+  similarityThreshold,
   selectedSectionIds,
   onCancel,
   onConfirm,
   onToggleSection,
   onTogglePage,
+  onThresholdChange,
   onSectionClick,
 }) => {
   const selectedSet = useMemo(() => new Set(selectedSectionIds), [selectedSectionIds]);
@@ -168,8 +172,34 @@ const DocumentSimilarityModal: React.FC<DocumentSimilarityModalProps> = ({
       )}
 
       {!loading && similarityData && (
-        <div className="similarityModalPages">
-          {sortedPages.map((page) => {
+        <>
+          {previewMode === 'document' && (
+            <div className="similarityThresholdPanel">
+              <div className="similarityThresholdRow">
+                <div className="similarityThresholdContent">
+                  <div className="similarityThresholdHeader">
+                    <div>
+                      <div className="similarityThresholdTitle">Similarity level</div>
+                      <div className="similarityThresholdMeta">
+                        Sections with a score higher than {similarityThreshold.toFixed(2)} are selected.
+                      </div>
+                    </div>
+                  </div>
+                  <Slider
+                    min={0}
+                    max={1}
+                    step={0.01}
+                    value={similarityThreshold}
+                    tooltip={{ formatter: (value) => value?.toFixed(2) ?? '' }}
+                    onChange={(value) => onThresholdChange(Array.isArray(value) ? value[0] : value)}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div className="similarityModalPages">
+            {sortedPages.map((page) => {
             const isPageFullySelected =
               page.selectableSectionIds.length > 0 &&
               page.selectedCount === page.selectableSectionIds.length;
@@ -359,8 +389,9 @@ const DocumentSimilarityModal: React.FC<DocumentSimilarityModalProps> = ({
                 </div>
               </section>
             );
-          })}
-        </div>
+            })}
+          </div>
+        </>
       )}
     </Modal>
   );

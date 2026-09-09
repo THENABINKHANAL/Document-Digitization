@@ -26,6 +26,14 @@ from .section_embeddings_views import SectionSemanticSearchView, SectionDocument
 from .vis_views import VisualizationAPIView
 from .review_views import ReviewView
 from .transcribe_views import TranscribePresignView
+from .similarity_dataset_views import (
+    SimilarityDatasetSessionView,
+    SimilarityDatasetSaveView,
+    SimilarityDatasetSkipView,
+    SimilarityDatasetStateView,
+    SimilarityDatasetThumbnailView,
+    SimilarityDatasetAppView,
+)
 urlpatterns = [
     path("admin/", admin.site.urls),
     path('api/upload-document/', DocumentUploadView.as_view(), name='upload-document'),
@@ -38,11 +46,18 @@ urlpatterns = [
     path('api/get_vis', VisualizationAPIView.as_view(), name='post-visualization'),
     path('api/reviews', ReviewView.as_view(), name='save-review'),
     path('api/transcribe/presign', TranscribePresignView.as_view(), name='transcribe-presign'),
+    path('api/similarity-dataset/session', SimilarityDatasetSessionView.as_view(), name='similarity-dataset-session'),
+    path('api/similarity-dataset/save', SimilarityDatasetSaveView.as_view(), name='similarity-dataset-save'),
+    path('api/similarity-dataset/skip', SimilarityDatasetSkipView.as_view(), name='similarity-dataset-skip'),
+    path('api/similarity-dataset/state', SimilarityDatasetStateView.as_view(), name='similarity-dataset-state'),
+    path('api/similarity-dataset/thumbnail/<str:section_id>', SimilarityDatasetThumbnailView.as_view(), name='similarity-dataset-thumbnail'),
     path(
         'api/sections/history',
         SectionHistoryView.as_view(),
         name='section-history'
     ),
+    path('similarity-match-dataset/', SimilarityDatasetAppView.as_view(), name='similarity-dataset-app'),
+    path('similarity-match-dataset/<path:asset_path>', SimilarityDatasetAppView.as_view(), name='similarity-dataset-app-asset'),
 ]
 
 if settings.DEBUG:

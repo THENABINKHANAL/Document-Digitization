@@ -11,6 +11,18 @@ opencv-python==4.10.0.84
 opencv-python-headless==4.10.0.84
 layoutparser==0.3.4
 pyyaml==6.0.2
+scipy>=1.4.1
+matplotlib>=3.3.0
+tqdm>=4.64.0
+psutil>=5.9.0
+py-cpuinfo>=9.0.0
+thop>=0.1.1
+pandas>=1.1.4
+seaborn>=0.11.0
+albumentations==2.0.8
+albucore==0.0.24
+stringzilla==3.12.5
+huggingface-hub>=0.20.0
 
 # Detectron2 is built on the worker against its installed CUDA/PyTorch stack:
 # CUDA_HOME=/usr/local/cuda-12.9 TORCH_CUDA_ARCH_LIST=8.9 \

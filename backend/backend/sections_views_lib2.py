@@ -7,7 +7,7 @@ from PIL import Image as PilImage
 from django.conf import settings
 from .models import ImageModel, Section, DocumentModel
 from .section_data_views import process_section_data
-from .remote_ml import RemoteLayoutModel
+from .document_layout_model import DocumentLayoutModel, rotate_image_to_upright
 from typing import List, Tuple
 
 
@@ -493,33 +493,9 @@ def process_sections(document_id=None, processing_context=None):
     os.makedirs(sections_folder, exist_ok=True)
 
 
-    config_path  = "./lpmodel/models/config_publaynet.yaml"
-    weights_path = "./lpmodel/models/model_final.pth"
-
-    if not os.path.isfile(config_path):
-        raise FileNotFoundError(f"Cannot find config: {config_path}")
-    if not os.path.isfile(weights_path):
-        raise FileNotFoundError(f"Cannot find weights: {weights_path}")
-    score_threshold = 0.95
-
     label_map={0: "Text", 1: "Title", 2: "List", 3: "Table", 4: "Figure"}
     reverse_label_map = {value: key for key, value in label_map.items()}
-
-    def create_local_model():
-        return lp.Detectron2LayoutModel(
-            config_path,
-            model_path=weights_path,
-            label_map=label_map,
-            extra_config=["MODEL.ROI_HEADS.SCORE_THRESH_TEST", score_threshold],
-            device="cpu",
-        )
-
-    if settings.ML_PROCESSING_BACKEND == "remote":
-        lpModel = RemoteLayoutModel(create_local_model)
-    elif settings.ML_PROCESSING_BACKEND == "local":
-        lpModel = create_local_model()
-    else:
-        raise ValueError("ML_PROCESSING_BACKEND must be local or remote")
+    lpModel = DocumentLayoutModel()
 
 
     cur_section_number = 0
@@ -544,21 +520,25 @@ def process_sections(document_id=None, processing_context=None):
             print(f"Image file {image_path} not found.")
             continue
 
-        # Open the image using PIL.
-        img_cv2 = cv2.imread(image_path)
-        if img_cv2 is None:
-            raise RuntimeError(f"Failed to load {image_path} via cv2.imread()")
+        prediction = lpModel.detect(image_path)
+        rotation = prediction.orientation_degrees
+        if rotation:
+            img_width, img_height = rotate_image_to_upright(image_path, rotation)
+
+            if export_html_path and export_only:
+                img_obj["width"] = img_width
+                img_obj["height"] = img_height
+            else:
+                img_obj.width = img_width
+                img_obj.height = img_height
+                img_obj.save()
+
+            # Re-detect so expansion receives boxes in the upright coordinate system.
+            prediction = lpModel.detect(image_path)
+
         pil_img = PilImage.open(image_path)
-        if not export_html_path:
-            img_width, img_height = pil_img.size
-
-
-
-        # Detect layout objects.
-        if isinstance(lpModel, RemoteLayoutModel):
-            layout = lpModel.detect(image_path, img_cv2)
-        else:
-            layout = lpModel.detect(img_cv2)
+        img_width, img_height = pil_img.size
+        layout = prediction.blocks
 
 
         #print("------------------")
@@ -637,9 +617,6 @@ def process_sections(document_id=None, processing_context=None):
             section_img.save(section_path, "PNG")
             print(f"Saved section image {section_filename} to {section_path}")
 
-    if isinstance(lpModel, RemoteLayoutModel):
-        lpModel.close()
-
     if export_html_path and export_only:
         processing_context["sections_to_process"] = export_sections
         return process_section_data(document_id=None, processing_context=processing_context)
@@ -684,6 +661,7 @@ class SectionHistory:
                 "date_modified": self.section_data.date_modified.isoformat(),
                 "content": self.section_data.content,
                 "status": self.section_data.status,
+                "is_change_from_user": self.section_data.is_change_from_user,
                 "section_data_instruction": self.section_data.section_data_instruction,
                 "denseDataType": self.section_data.denseDataType,
             },
@@ -699,6 +677,7 @@ class SectionHistory:
                 "date_modified": self.user_update.date_modified.isoformat(),
                 "content": self.user_update.content,
                 "status": self.user_update.status,
+                "is_change_from_user": self.user_update.is_change_from_user,
                 "section_data_instruction": self.user_update.section_data_instruction,
                 "denseDataType": self.user_update.denseDataType,
             }
@@ -713,6 +692,7 @@ class SectionHistory:
                 "date_modified": self.previous_state.date_modified.isoformat(),
                 "content": self.previous_state.content,
                 "status": self.previous_state.status,
+                "is_change_from_user": self.previous_state.is_change_from_user,
                 "section_data_instruction": self.previous_state.section_data_instruction,
                 "denseDataType": self.previous_state.denseDataType,
             }
@@ -744,10 +724,10 @@ class SectionHistoryView(APIView):
                 status=status.HTTP_404_NOT_FOUND
             )
 
-        # 3) query for is_generated=True, most recent first
+        # 3) Query system-generated states, most recent first.
         generated_qs = SectionData.objects.filter(
             section=section,
-            is_generated=False,
+            is_change_from_user=False,
             data_type=2
         ).order_by('-date_modified')
 
@@ -763,13 +743,13 @@ class SectionHistoryView(APIView):
                 date_modified__lte=sd.date_modified,
                 id__ne=sd.id
             ).order_by('-date_modified').first()
-            if last_saved_data and not last_saved_data.is_generated:
+            if last_saved_data and not last_saved_data.is_change_from_user:
                 section_history.updated_using_history = True
             else:
                 section_history.updated_using_history = False
                 section_history.previous_state = SectionData.objects(
                     section=sd.section,
-                    is_generated=False,
+                    is_change_from_user=False,
                     data_type=2,
                     date_modified__lte=sd.date_modified,
                     id__ne=sd.id
@@ -777,7 +757,7 @@ class SectionHistoryView(APIView):
 
                 section_history.user_update = SectionData.objects(
                         section=sd.section,
-                        is_generated=True,
+                        is_change_from_user=True,
                         data_type=2,
                         date_modified__lte=sd.date_modified,
                         id__ne=sd.id
@@ -802,14 +782,14 @@ class SectionHistoryView(APIView):
                         indirectHistory.user_update = new_sd
                         indirectHistory.previous_state = SectionData.objects(
                             section=new_sd.section,
-                            is_generated=False,
+                            is_change_from_user=False,
                             data_type=2,
                             date_modified__lte=new_sd.date_modified,
                             id__ne=new_sd.id
                         ).order_by('-date_modified').first()
                         indirectHistory.section_data = SectionData.objects(
                             section=new_sd.section,
-                            is_generated=False,
+                            is_change_from_user=False,
                             data_type=2,
                             date_modified__gte=new_sd.date_modified,
                             id__ne=new_sd.id

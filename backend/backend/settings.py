@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    'backend',
+    'backend.apps.BackendConfig',
     'corsheaders',
 
 ]
@@ -190,6 +190,26 @@ ML_SSH_CONNECT_ATTEMPTS = int(os.getenv("ML_SSH_CONNECT_ATTEMPTS", "12"))
 ML_AWS_CLI = os.getenv("ML_AWS_CLI", "aws")
 ML_SSH_CLI = os.getenv("ML_SSH_CLI", "ssh")
 ML_SCP_CLI = os.getenv("ML_SCP_CLI", "scp")
+
+# Vendored DocLayout-YOLO runtime and checkpoint used for page orientation and layout.
+LAYOUT_MODEL_RUNTIME_ROOT = Path(
+    os.getenv("LAYOUT_MODEL_RUNTIME_ROOT", BASE_DIR / "layout_inference")
+)
+LAYOUT_MODEL_PATH = Path(
+    os.getenv("LAYOUT_MODEL_PATH", LAYOUT_MODEL_RUNTIME_ROOT / "model" / "best.pt")
+)
+LAYOUT_MODEL_CONFIG_DIR = Path(
+    os.getenv("LAYOUT_MODEL_CONFIG_DIR", LAYOUT_MODEL_RUNTIME_ROOT / ".config")
+)
+LAYOUT_MODEL_IMAGE_SIZE = int(os.getenv("LAYOUT_MODEL_IMAGE_SIZE", "1280"))
+LAYOUT_MODEL_CONFIDENCE = float(os.getenv("LAYOUT_MODEL_CONFIDENCE", "0.25"))
+LAYOUT_MODEL_MAX_DETECTIONS = int(os.getenv("LAYOUT_MODEL_MAX_DETECTIONS", "300"))
+LAYOUT_MODEL_DEVICE = os.getenv("LAYOUT_MODEL_DEVICE", "").strip()
+
+# Keep legacy MongoEngine documents compatible when deploying newer server code.
+RUN_STARTUP_DATA_MIGRATIONS = os.getenv(
+    "RUN_STARTUP_DATA_MIGRATIONS", "true"
+).lower() in {"1", "true", "yes", "on"}
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 CSRF_TRUSTED_ORIGINS = [

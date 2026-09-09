@@ -303,13 +303,13 @@ class DocumentDetaillView(APIView):
                     "section_data": []
                 }
                 
-                non_generated_data = SectionData.objects(section=section, is_generated=False)
+                system_generated_data = SectionData.objects(section=section, is_change_from_user=False)
 
-                data_types = non_generated_data.distinct('data_type')
+                data_types = system_generated_data.distinct('data_type')
                 
                 for dt in data_types:
                     # For each data_type, get the most recent SectionData by date_modified
-                    latest_item = SectionData.objects(section=section, is_generated=False, data_type=dt).order_by('-date_modified').first()
+                    latest_item = SectionData.objects(section=section, is_change_from_user=False, data_type=dt).order_by('-date_modified').first()
                     if latest_item:
                         section_data["section_data"].append({
                             "id": str(latest_item.id),
@@ -317,7 +317,7 @@ class DocumentDetaillView(APIView):
                             "date_modified": latest_item.date_modified.isoformat() if latest_item.date_modified else None,
                             "content": latest_item.content,
                             "status": latest_item.status,
-                            "is_generated": latest_item.is_generated,
+                            "is_change_from_user": latest_item.is_change_from_user,
                             "section_data_instruction": latest_item.section_data_instruction,
                         })
                 image_data["sections"].append(section_data)

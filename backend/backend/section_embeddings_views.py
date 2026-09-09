@@ -44,7 +44,7 @@ def _latest_section_data(section, data_type):
     return (
         SectionData.objects(
             section=section,
-            is_generated=False,
+            is_change_from_user=False,
             data_type=data_type,
         )
         .order_by("-date_modified")
@@ -66,7 +66,16 @@ def _best_similarity(source_vectors, candidate_vectors):
     return best_score
 
 
-def _combine_similarity_scores(text_score, image_score, text_weight=0.6, image_weight=0.4):
+TEXT_SIMILARITY_WEIGHT = 0.10
+IMAGE_SIMILARITY_WEIGHT = 0.90
+
+
+def _combine_similarity_scores(
+    text_score,
+    image_score,
+    text_weight=TEXT_SIMILARITY_WEIGHT,
+    image_weight=IMAGE_SIMILARITY_WEIGHT,
+):
     weighted_parts = []
     total_weight = 0.0
 
@@ -195,7 +204,7 @@ class SectionSemanticSearchView(APIView):
             sd = (
                 SectionData.objects(
                     section=sec,
-                    is_generated=False,
+                    is_change_from_user=False,
                     data_type=1
                 )
                 .order_by("-date_modified")
@@ -207,7 +216,7 @@ class SectionSemanticSearchView(APIView):
             sd2 = (
                 SectionData.objects(
                     section=sec,
-                    is_generated=False,
+                    is_change_from_user=False,
                     data_type=2
                 )
                 .order_by("-date_modified")
@@ -353,8 +362,8 @@ class SectionDocumentSimilarityView(APIView):
                 "source_embedding_count": len(source_embeddings),
                 "source_image_embedding_count": len(source_image_embeddings),
                 "score_weights": {
-                    "text": 0.6,
-                    "image": 0.4,
+                    "text": TEXT_SIMILARITY_WEIGHT,
+                    "image": IMAGE_SIMILARITY_WEIGHT,
                 },
                 "matches": matches,
             },

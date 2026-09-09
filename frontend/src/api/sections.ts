@@ -6,7 +6,7 @@ export interface SectionDataType {
   data_type: string;
   date_modified: string;
   content: string;
-  is_generated?: boolean;
+  is_change_from_user: boolean;
   section_data_instruction: string;
   denseDataType: boolean,
   status: number
@@ -156,6 +156,7 @@ function parseSectionData(raw: any): SectionDataType {
     date_modified: new Date(raw.date_modified).toISOString(),
     content: raw.content,
     status: raw.status,
+    is_change_from_user: raw.is_change_from_user,
     section_data_instruction: raw.section_data_instruction,
     denseDataType: raw.denseDataType,
   };

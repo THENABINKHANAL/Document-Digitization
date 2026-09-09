@@ -17,6 +17,52 @@
   padding-right: 4px;
 }
 
+.similarityThresholdPanel {
+  margin-bottom: 16px;
+  padding: 8px 0 4px;
+}
+
+.similarityThresholdRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.similarityThresholdContent {
+  flex: 1;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px 12px 2px;
+}
+
+.similarityThresholdHeader {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.similarityThresholdTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.similarityThresholdMeta {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.similarityThresholdValue {
+  min-width: 56px;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+}
+
 .similarityPageCard {
   display: flex;
   flex-direction: column;

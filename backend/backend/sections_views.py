@@ -812,10 +812,10 @@ class SectionHistoryView(APIView):
                 status=status.HTTP_404_NOT_FOUND
             )
 
-        # 3) query for is_generated=True, most recent first
+        # 3) Query system-generated states, most recent first.
         generated_qs = SectionData.objects.filter(
             section=section,
-            is_generated=False,
+            is_change_from_user=False,
             data_type=2
         ).order_by('-date_modified')
 
@@ -828,6 +828,7 @@ class SectionHistoryView(APIView):
                 "date_modified": sd.date_modified.isoformat(),
                 "content": sd.content,
                 "status": sd.status,
+                "is_change_from_user": sd.is_change_from_user,
                 "section_data_instruction": sd.section_data_instruction,
                 "denseDataType": sd.denseDataType,
             })
