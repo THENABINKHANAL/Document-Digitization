@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Similarity Match Dataset Generator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="appShell">
+      <header class="topbar">
+        <div class="topbarCopy">
+          <p class="eyebrow">Similarity Dataset</p>
+          <h1>Select sections relevant to each target.</h1>
+          <p id="sessionMeta" class="subtle">Loading dataset session...</p>
+        </div>
+        <div class="topbarActions">
+          <button id="reloadSessionButton" class="secondaryButton" type="button">Regenerate</button>
+          <button id="exportStateButton" class="secondaryButton" type="button">Refresh State</button>
+        </div>
+      </header>
+
+      <main class="contentGrid">
+        <section class="workspace">
+          <section class="panel navPanel">
+            <div class="navPanelHeader">
+              <div>
+                <h2>Documents</h2>
+                <p class="subtle">Choose a document, then select one of its review samples.</p>
+              </div>
+            </div>
+            <select id="documentSelect" class="documentSelect" aria-label="Choose document"></select>
+
+            <div class="sampleRailWrap">
+              <div class="sampleRailHeader">
+                <h3>Samples</h3>
+                <p id="sampleRailMeta" class="subtle"></p>
+              </div>
+              <div id="sampleRail" class="sampleRail"></div>
+            </div>
+          </section>
+
+          <section class="panel targetPanel">
+            <div class="targetHeader">
+              <div>
+                <h2>Target Section</h2>
+                <p id="targetMeta" class="subtle">Select a sample.</p>
+              </div>
+              <div id="statusBadge" class="statusBadge">Unsaved</div>
+            </div>
+            <div id="targetCard" class="targetCard emptyState">No sample loaded.</div>
+          </section>
+
+          <section class="panel">
+            <div class="candidateHeader">
+              <div>
+                <h2>Candidate Sections</h2>
+                <p class="subtle">Single-click selects. Double-click an image to enlarge it. Box selection always adds.</p>
+              </div>
+              <button id="clearSelectionButton" class="secondaryButton" type="button">Clear Selection</button>
+            </div>
+            <p id="candidateMeta" class="candidateMeta subtle"></p>
+            <div id="candidateGrid" class="candidateGrid"></div>
+          </section>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel">
+            <h2>Progress</h2>
+            <div id="progressBlock" class="stackGap"></div>
+          </section>
+
+          <section class="panel">
+            <h2>Navigation</h2>
+            <div class="buttonGrid">
+              <button id="prevSampleButton" type="button">Previous Sample</button>
+              <button id="nextSampleButton" type="button">Next Sample</button>
+              <button id="nextDocumentButton" type="button">Next Document</button>
+              <button id="skipSampleButton" class="secondaryButton" type="button">Skip Sample</button>
+              <button id="saveButton" class="primaryButton" type="button">Save Selection</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Saved State</h2>
+            <pre id="savedStatePreview" class="savedStatePreview">No saved annotations yet.</pre>
+          </section>
+        </aside>
+      </main>
+
+      <nav class="bottomBar">
+        <button id="bottomPrevButton" type="button">Back</button>
+        <button id="bottomSkipButton" class="secondaryButton" type="button">Skip</button>
+        <button id="bottomSaveButton" class="primaryButton" type="button">Save</button>
+        <button id="bottomNextButton" type="button">Next</button>
+      </nav>
+
+      <dialog id="imageDialog" class="imageDialog" aria-labelledby="imageDialogTitle">
+        <div class="imageDialogHeader">
+          <div>
+            <p class="eyebrow">Section Preview</p>
+            <h2 id="imageDialogTitle">Section image</h2>
+          </div>
+          <button id="closeImageDialogButton" class="dialogCloseButton" type="button" aria-label="Close image preview">Close</button>
+        </div>
+        <div class="imageDialogBody">
+          <img id="imageDialogImage" alt="" />
+        </div>
+      </dialog>
+
+      <aside id="floatingTargetPreview" class="floatingTargetPreview" hidden>
+        <div class="floatingTargetHeader">
+          <span>Target</span>
+          <strong id="floatingTargetTitle">Section</strong>
+        </div>
+        <button id="floatingTargetImageButton" type="button" aria-label="Open target section preview">
+          <img id="floatingTargetImage" alt="" />
+        </button>
+        <p id="floatingTargetMeta"></p>
+      </aside>
+    </div>
+
+    <template id="sectionCardTemplate">
+      <article class="sectionCard">
+        <div class="sectionCardTopRow">
+          <label class="selectionControl">
+            <input class="selectionCheckbox" type="checkbox" />
+            <span>Relevant</span>
+          </label>
+          <div class="selectionMark" aria-hidden="true">Selected</div>
+        </div>
+        <img class="sectionImage" alt="" />
+        <div class="sectionCardBody">
+          <div class="sectionCardTitle"></div>
+          <div class="sectionCardMeta"></div>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
